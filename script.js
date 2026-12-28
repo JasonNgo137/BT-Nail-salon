@@ -48,25 +48,49 @@
     : span && time < mins(span[0]) ? `Opens today at ${pretty(span[0])}`
     : span ? "Closed for the day" : "Closed today";
 
-  // Photos: a glossy nail tile stands in until the image file exists
-  const colors = [["#ffb3a7", "#d81e46"], ["#ffe3da", "#f0857c"], ["#c21a42", "#ffd0c4"], ["#ffc08a", "#e8502f"], ["#7d1231", "#ff8a80"]];
-  SALON.photos.forEach((photo, i) => {
+  // Photos: a drawing stands in until the image file exists
+  const colors = [["#ffb3a7", "#d81e46"], ["#ffe3da", "#f0857c"], ["#c21a42", "#ffd0c4"], ["#ffc08a", "#e8502f"], ["#7d1231", "#ff8a80"], ["#ffd0c4", "#7d1231"]];
+  const nail = (i) => {
     const [bg, polish] = colors[i % colors.length];
-    const tile = document.createElement("figure");
-    tile.className = "tile";
-    tile.innerHTML = `<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect width="300" height="300" fill="${bg}"/>
+    return `<rect width="300" height="300" fill="${bg}"/>
       <g transform="rotate(24 150 150)">
         <path d="M88 380V120C88 20 212 20 212 120V380Z" fill="${polish}"/>
         <path d="M170 52C200 66 212 88 212 120V380H176C190 280 192 130 170 52Z" fill="#3a0a18" fill-opacity=".14"/>
         <path d="M110 210V124C110 96 118 78 132 68" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="11" stroke-linecap="round"/>
-      </g></svg><figcaption>Photo coming soon</figcaption>`;
+      </g>`;
+  };
+  const bottles = (y, from) => [0, 1, 2, 3, 4, 5, 6].map((n) => `<g transform="translate(${36 + n * 34} ${y})">
+      <rect x="6" y="-42" width="10" height="22" rx="3" fill="#3a0a18"/>
+      <rect y="-23" width="22" height="23" rx="6" fill="${["#d81e46", "#ff8a80", "#e8502f", "#7d1231", "#f29a90"][(n + from) % 5]}"/></g>`).join("");
+  const rooms = [
+    // Pedicure chair
+    `<rect width="300" height="300" fill="#ffe3da"/><rect y="222" width="300" height="78" fill="#f0a593"/>
+      <circle cx="222" cy="92" r="40" fill="#fff" stroke="#d98a7c" stroke-width="6"/>
+      <ellipse cx="142" cy="262" rx="112" ry="10" fill="#3a0a18" fill-opacity=".18"/>
+      <path d="M66 104q0-28 28-28t30 28l10 76H76Z" fill="#d81e46"/><path d="M112 82q12 6 12 22l10 76h-16Z" fill="#a80f38"/>
+      <rect x="70" y="172" width="104" height="34" rx="15" fill="#d81e46"/><rect x="82" y="146" width="80" height="15" rx="7.5" fill="#7d1231"/>
+      <path d="M78 204h88v56H78Z" fill="#7d1231"/><path d="M172 216h74l-9 44h-65Z" fill="#fff"/><ellipse cx="209" cy="217" rx="37" ry="7" fill="#ff8a80"/>`,
+    // Polish shelves
+    `<rect width="300" height="300" fill="#ffc9b8"/>${[92, 172, 252].map((y, n) => bottles(y, n * 2) + `<rect x="22" y="${y}" width="256" height="9" rx="3" fill="#a80f38"/>`).join("")}`,
+    // Manicure table and lamp
+    `<rect width="300" height="300" fill="#c21a42"/><rect y="236" width="300" height="64" fill="#7d1231"/>
+      <path d="M150 0v66" stroke="#ffd0c4" stroke-width="4"/><path d="M104 104q0-42 46-42t46 42Z" fill="#ffd0c4"/>
+      <path d="M58 180v90M242 180v90" stroke="#3a0a18" stroke-width="10" stroke-linecap="round"/>
+      <rect x="34" y="168" width="232" height="16" rx="8" fill="#fff1ee"/><rect x="66" y="150" width="70" height="18" rx="9" fill="#ff8a80"/>
+      <rect x="184" y="122" width="10" height="22" rx="3" fill="#3a0a18"/><rect x="176" y="142" width="26" height="26" rx="7" fill="#ff9a63"/>`,
+  ];
+  const showPhotos = (photos, holder, drawing) => photos.forEach((photo, i) => {
+    const tile = document.createElement("figure");
+    tile.className = "tile";
+    tile.innerHTML = `<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${drawing(i)}</svg><figcaption>Photo coming soon</figcaption>`;
     const img = new Image();
     img.alt = photo.alt;
     img.onload = () => tile.replaceChildren(img);
     img.src = photo.file;
-    $("#gallery").append(tile);
+    $(holder).append(tile);
   });
+  showPhotos(SALON.interior, "#interior-photos", (i) => rooms[i % rooms.length]);
+  showPhotos(SALON.nails, "#nail-photos", nail);
 
   // The form hands the message to the visitor's own texting or email app
   $("#form").addEventListener("submit", (e) => {

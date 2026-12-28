@@ -24,12 +24,19 @@ const SALON = {
     Sunday:    null,
   },
 
-  // Photos live in the images folder. Until a file exists, a colored tile shows instead.
-  photos: [
-    { file: "images/photo-1.jpg", alt: "Nail work at BT Nail Salon" },
-    { file: "images/photo-2.jpg", alt: "Nail work at BT Nail Salon" },
-    { file: "images/photo-3.jpg", alt: "Nail work at BT Nail Salon" },
-    { file: "images/photo-4.jpg", alt: "Nail work at BT Nail Salon" },
-    { file: "images/photo-5.jpg", alt: "Nail work at BT Nail Salon" },
+  // Photos live in the images folder. Until a file exists, a drawing shows instead.
+  // Add or remove lines to change how many photos there are.
+  interior: [
+    { file: "images/interior-1.jpg", alt: "Inside BT Nail Salon" },
+    { file: "images/interior-2.jpg", alt: "Inside BT Nail Salon" },
+    { file: "images/interior-3.jpg", alt: "Inside BT Nail Salon" },
+  ],
+  nails: [
+    { file: "images/nails-1.jpg", alt: "Example nails by BT Nail Salon" },
+    { file: "images/nails-2.jpg", alt: "Example nails by BT Nail Salon" },
+    { file: "images/nails-3.jpg", alt: "Example nails by BT Nail Salon" },
+    { file: "images/nails-4.jpg", alt: "Example nails by BT Nail Salon" },
+    { file: "images/nails-5.jpg", alt: "Example nails by BT Nail Salon" },
+    { file: "images/nails-6.jpg", alt: "Example nails by BT Nail Salon" },
   ],
 };
