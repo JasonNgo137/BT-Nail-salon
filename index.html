@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BT Nail Salon</title>
+<meta name="description" content="Call, text or visit BT Nail Salon. Hours, directions and photos.">
+<meta name="theme-color" content="#f7a99b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3a0a18" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='2' width='10' height='14' rx='3' fill='%233a0a18'/%3E%3Crect x='5' y='14' width='22' height='16' rx='6' fill='%23d81e46'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ribbons of polish behind the glass -->
+<svg class="backdrop" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop class="a1"/><stop offset="1" class="a2"/></linearGradient>
+    <linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop class="b1"/><stop offset="1" class="b2"/></linearGradient>
+    <linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop class="c1"/><stop offset="1" class="c2"/></linearGradient>
+  </defs>
+  <path fill="url(#r3)" d="M-50 210C260 40 470 330 800 200S1270-60 1500 90V480C1250 330 1090 560 780 520S240 400-50 590Z"/>
+  <path fill="url(#r1)" d="M-50 520C220 380 420 640 720 590S1180 330 1500 470V760C1230 640 1030 860 720 830S230 690-50 830Z"/>
+  <path class="shine" d="M-50 545C220 405 420 665 720 615S1180 355 1500 495"/>
+  <path fill="url(#r2)" d="M-50 790C210 690 440 880 740 840S1220 690 1500 760V950H-50Z"/>
+  <path class="shine" d="M-50 812C210 712 440 902 740 862S1220 712 1500 782"/>
+</svg>
+
+<header class="glass nav">
+  <a class="brand" href="#top">BT Nail Salon</a>
+  <nav aria-label="Main">
+    <a href="#photos">Photos</a>
+    <a href="#visit">Visit</a>
+    <a href="#message">Message</a>
+  </nav>
+  <a class="btn main" data-link="tel">Call</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="glass intro">
+      <p class="status" id="status"></p>
+      <h1>BT Nail Salon</h1>
+      <p class="lead">Call or text to book your next set, or stop by and see us.</p>
+      <div class="actions">
+        <a class="btn main" data-link="tel">Call <span data-text="phone"></span></a>
+        <a class="btn" data-link="sms">Text us</a>
+        <a class="btn" data-link="map">Directions</a>
+      </div>
+      <p class="note" data-sample>Sample contact details. Edit them in config.js.</p>
+    </div>
+
+    <svg class="bottles" viewBox="0 0 560 560" role="img" aria-label="Three bottles of nail polish">
+      <defs>
+        <linearGradient id="cap"><stop stop-color="#5b1a2b"/><stop offset=".25" stop-color="#8d3a4e"/><stop offset=".45" stop-color="#3a0a18"/><stop offset="1" stop-color="#210510"/></linearGradient>
+        <linearGradient id="p1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5a6e"/><stop offset="1" stop-color="#b50d36"/></linearGradient>
+        <linearGradient id="p2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd9cf"/><stop offset="1" stop-color="#f29a90"/></linearGradient>
+        <linearGradient id="p3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9a63"/><stop offset="1" stop-color="#e8502f"/></linearGradient>
+        <symbol id="bottle" viewBox="0 0 200 400" overflow="visible">
+          <path d="M64 200 68 22Q69 6 84 6h32q15 0 16 16l4 178Z" fill="url(#cap)"/>
+          <path d="M80 24 77 186" stroke="#fff" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/>
+          <rect x="60" y="192" width="80" height="16" rx="5" fill="#fff" fill-opacity=".75"/>
+          <rect x="10" y="204" width="180" height="186" rx="44" fill="#fff" fill-opacity=".5"/>
+          <rect x="21" y="218" width="158" height="156" rx="34" style="fill:var(--p)"/>
+          <path d="M145 218q34 0 34 34v88q0 34-34 34h-30q36-10 36-60v-50q0-36-6-46Z" fill="#3a0a18" fill-opacity=".16"/>
+          <path d="M40 262q0-26 24-28" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="9" stroke-linecap="round"/>
+          <path d="M40 282v46" stroke="#fff" stroke-opacity=".6" stroke-width="9" stroke-linecap="round"/>
+          <rect x="11.5" y="205.5" width="177" height="183" rx="43" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3"/>
+        </symbol>
+      </defs>
+      <g class="shadow"><ellipse cx="130" cy="516" rx="120" ry="16"/><ellipse cx="440" cy="516" rx="120" ry="16"/><ellipse cx="292" cy="540" rx="160" ry="20"/></g>
+      <use href="#bottle" x="30" y="130" width="195" height="390" style="--p:url(#p2)"/>
+      <use href="#bottle" x="338" y="130" width="195" height="390" style="--p:url(#p3)"/>
+      <use href="#bottle" x="152" y="20" width="262" height="524" style="--p:url(#p1)"/>
+    </svg>
+  </section>
+
+  <section id="photos">
+    <h2 class="glass">Our work</h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section id="visit" class="two">
+    <div class="glass card">
+      <h2>Hours</h2>
+      <dl id="hours"></dl>
+    </div>
+    <div class="glass card contact">
+      <h2>Find us</h2>
+      <a class="row" data-link="map"><small>Address</small><span data-text="address"></span></a>
+      <a class="row" data-link="tel"><small>Phone</small><span data-text="phone"></span></a>
+      <a class="row" data-link="mail"><small>Email</small><span data-text="email"></span></a>
+      <a class="row" data-link="instagram"><small>Instagram</small><span>See our latest sets</span></a>
+      <a class="row" data-link="facebook"><small>Facebook</small><span>Follow us</span></a>
+      <a class="btn main" data-link="map">Get directions</a>
+    </div>
+  </section>
+
+  <section id="message">
+    <form class="glass card" id="form">
+      <div>
+        <h2>Send a message</h2>
+        <p>Tell us what you'd like and when. This opens your texting or email app with everything filled in, ready for you to send.</p>
+      </div>
+      <div class="fields">
+        <label for="name">Name<input id="name" autocomplete="name" required></label>
+        <label for="when">Preferred day and time<input id="when" placeholder="Friday after 3"></label>
+        <label class="wide" for="text">Message<textarea id="text" rows="4" required placeholder="Gel manicure for two"></textarea></label>
+        <div class="actions wide">
+          <button class="btn main" value="sms">Send as text</button>
+          <button class="btn" value="mail">Send as email</button>
+        </div>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <span>© <span id="year"></span> BT Nail Salon</span>
+  <span data-text="address"></span>
+</footer>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
