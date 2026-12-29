@@ -18,13 +18,18 @@ const SALON = {
   instagram: "",
   facebook: "",
 
-  // Fill in the real hours, then the site shows them and "Open until ...".
-  // Use 24-hour times, or null for a closed day. Example:
-  // hours: {
-  //   Monday: ["09:30", "19:00"], Tuesday: ["09:30", "19:00"], Wednesday: ["09:30", "19:00"],
-  //   Thursday: ["09:30", "19:00"], Friday: ["09:30", "19:00"], Saturday: ["09:00", "18:00"], Sunday: null,
-  // },
-  hours: null,
+  // 24-hour times, or null for a closed day.
+  hours: {
+    Monday:    ["09:00", "19:00"],
+    Tuesday:   ["09:00", "19:00"],
+    Wednesday: ["09:00", "19:00"],
+    Thursday:  ["09:00", "19:00"],
+    Friday:    ["09:00", "19:00"],
+    Saturday:  ["09:00", "19:00"],
+    Sunday:    null,
+  },
+  hoursNote: "Holiday hours may be different, so call first.",
+  timeZone: "America/New_York",
 
   // Prices. Leave a price as "" and the site says "Call for price".
   // Example: { name: "Manicure", price: "$20" } or price: "$45 and up"

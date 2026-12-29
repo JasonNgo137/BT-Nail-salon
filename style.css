@@ -1,21 +1,13 @@
-/* Colors from the storefront: red sign letters, navy and white oval, cream wall, copper awning */
+/* Cream, sand, tan and white. Red is saved for the sign and the main buttons. */
 :root{
-  color-scheme:light dark;
-  --bg:#efe5d8; --ink:#1b2440; --soft:#4a5068;
-  --accent:#cc1f2b; --on-accent:#fff; --sign:#cc1f2b;
-  --glass:rgba(255,252,247,.64); --field:rgba(255,255,255,.62);
-  --edge:rgba(255,255,255,.9); --glow:rgba(255,255,255,.5); --line:rgba(27,36,64,.16);
-  --drop:rgba(70,35,25,.26);
-  --a1:#f2474c; --a2:#c81d29; --b1:#b86f54; --b2:#7d4231; --c1:#fdf9f2; --c2:#dccdb9;
+  color-scheme:light;
+  --bg:#f7f0e5; --ink:#3a2a1e; --soft:#665141;
+  --accent:#b8242d; --on-accent:#fff; --sign:#b8242d;
+  --glass:rgba(255,253,249,.66); --field:rgba(255,255,255,.7);
+  --edge:rgba(255,255,255,.95); --glow:rgba(255,255,255,.55); --line:rgba(58,42,30,.16);
+  --drop:rgba(110,78,45,.24);
+  --a1:#ead7bc; --a2:#d6bc97; --b1:#cbad85; --b2:#b08d64; --c1:#fffefb; --c2:#efe3d0;
 }
-@media(prefers-color-scheme:dark){:root{
-  --bg:#10152a; --ink:#fbf4ea; --soft:#cfc8c4;
-  --accent:#ff6a66; --on-accent:#2b0508; --sign:#ff6a66;
-  --glass:rgba(16,21,42,.62); --field:rgba(255,255,255,.1);
-  --edge:rgba(255,255,255,.3); --glow:rgba(255,255,255,.08); --line:rgba(255,255,255,.16);
-  --drop:rgba(0,0,0,.45);
-  --a1:#b3232d; --a2:#74141d; --b1:#7a4535; --b2:#3d2019; --c1:#1d2542; --c2:#333a5c;
-}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:104px}
 body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;
@@ -46,7 +38,7 @@ a{color:inherit;text-decoration:none}
   display:flex;align-items:center;gap:8px;padding:8px 8px 8px 24px;border-radius:99px}
 .brand{font-weight:700;letter-spacing:-.01em;margin-right:auto;white-space:nowrap}
 .oval{display:inline-grid;place-items:center;width:1.95em;height:1.25em;margin-right:.22em;border-radius:50%;background:#fff;color:#1b2440;
-  font-size:.86em;font-weight:800;font-style:italic;letter-spacing:.02em;line-height:1;vertical-align:.04em;box-shadow:0 0 0 1px rgba(27,36,64,.18),0 3px 8px var(--drop)}
+  font-size:.86em;font-weight:800;font-style:italic;letter-spacing:.02em;line-height:1;vertical-align:.04em;box-shadow:0 0 0 1px rgba(58,42,30,.18),0 3px 8px var(--drop)}
 .sign{color:var(--sign);white-space:nowrap}
 .brand{font-size:19px}
 .nav nav{display:flex}
@@ -66,10 +58,10 @@ a{color:inherit;text-decoration:none}
 .lead{font-size:clamp(18px,2vw,21px);max-width:30ch}
 .status{font-weight:600;display:flex;align-items:center;gap:9px}
 .status::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--accent)}
-.status.open::before{background:var(--accent)}
+.status.open::before{background:#3c8350;border-color:#3c8350}
 .note{font-size:14px;color:var(--soft)}
 .bottles{width:100%;max-height:640px;display:block}
-.shadow{fill:#1b2440;opacity:.24}
+.shadow{fill:#3a2a1e;opacity:.24}
 
 .photos h2{margin-bottom:18px;padding:12px 26px 14px;border-radius:99px}
 .photos h2,footer{width:fit-content}
@@ -81,7 +73,7 @@ a{color:inherit;text-decoration:none}
 .featured .tile:first-child{grid-row:span 2}
 .tile img,.tile svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1.5px 1px var(--edge)}
-.tile figcaption{position:absolute;left:14px;bottom:14px;padding:6px 14px;border-radius:99px;font-size:14px;font-weight:500;background:rgba(255,255,255,.8);color:#1b2440}
+.tile figcaption{position:absolute;left:14px;bottom:14px;padding:6px 14px;border-radius:99px;font-size:14px;font-weight:500;background:rgba(255,255,255,.8);color:#3a2a1e}
 
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .card{border-radius:40px;padding:clamp(24px,3.6vw,44px)}
@@ -90,7 +82,7 @@ dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;marg
 dl .today{background:var(--field);font-weight:700}
 dd{margin:0;font-variant-numeric:tabular-nums}
 .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px clamp(28px,5vw,72px);margin:24px 0 30px}
-.menu h3{margin:0;font-size:20px;letter-spacing:-.01em;color:var(--sign)}
+.menu h3{margin:0;font-size:20px;letter-spacing:-.01em;color:var(--soft)}
 .menu dl{margin-top:6px}
 .menu dl div{margin:0;padding:12px 0;border-radius:0;border-bottom:1px solid var(--line)}
 .menu dt{font-weight:600}
@@ -102,6 +94,7 @@ dd{margin:0;font-variant-numeric:tabular-nums}
 .directions .lead{max-width:none;font-weight:600}
 .directions iframe{width:100%;height:min(460px,60svh);border:1px solid var(--edge);border-radius:28px;background:var(--field)}
 .inline{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.card .note{margin-top:14px}
 .ask{display:grid;gap:20px;justify-items:start;margin-top:18px}
 .contact{display:flex;flex-direction:column}
 .contact h2{margin-bottom:12px}
