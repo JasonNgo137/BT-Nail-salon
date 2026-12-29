@@ -53,7 +53,6 @@ const SALON = {
     { name: "X O", about: "", text: "I love this place! First time and I was sold. It is a very peaceful environment and they work very well. This is my new go to for sure!" },
     { name: "Leila T.", about: "", text: "BT nails is my favorite in town! Not fancy and overpriced. The best pedicure I've ever had. Kim is amazing and Cindy is too. Very strong hands! Tran does great SNS nails!" },
   ],
-  googleListing: "https://www.google.com/maps?cid=16909752883477011857",
 
   // Photos live in the images folder. Until a file exists, a drawing shows instead.
   // Add or remove lines to change how many photos there are.

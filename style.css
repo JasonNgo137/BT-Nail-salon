@@ -103,7 +103,6 @@ dd{margin:0;font-variant-numeric:tabular-nums}
 .reviews blockquote{margin:0;font-size:18px}
 .reviews figcaption{margin-top:14px;font-weight:700}
 .reviews small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
-.more{margin-top:8px}
 .ask{display:grid;gap:20px;justify-items:start;margin-top:18px}
 .contact{display:flex;flex-direction:column}
 .contact h2{margin-bottom:12px}
