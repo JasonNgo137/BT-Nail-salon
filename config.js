@@ -71,7 +71,7 @@ const SALON = {
       { name: "White tip", price: "$25+" },
       { name: "Solar nails (pink and white)", price: "$40+" },
     ] },
-    { group: "Kids under 10", items: [
+    { group: "Kids under 10", kids: true, items: [ // shown in the kids section
       { name: "Manicure", price: "$10+" },
       { name: "Pedicure", price: "$20+" },
       { name: "Polish change, color", price: "$7" },

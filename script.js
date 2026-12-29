@@ -3,7 +3,7 @@
 
   // Price list
   const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
-  for (const { group, items } of SALON.prices) {
+  for (const { group, items, kids } of SALON.prices) {
     const box = document.createElement("div");
     const list = document.createElement("dl");
     for (const { name, price, about } of items) {
@@ -14,6 +14,10 @@
       if (about) dt.append(make("small", about));
       row.append(dt, dd);
       list.append(row);
+    }
+    if (kids) {
+      $("#kids-menu").append(list);
+      continue;
     }
     box.append(make("h3", group), list);
     $("#menu").append(box);

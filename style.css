@@ -89,10 +89,10 @@ dd{margin:0;font-variant-numeric:tabular-nums}
 .menu dt small{display:block;margin-top:2px;font-size:14px;line-height:1.4;font-weight:400;color:var(--soft)}
 .menu dd{white-space:nowrap;flex:none}
 .menu h3{margin:0;font-size:20px;letter-spacing:-.01em;color:var(--soft)}
-.menu dl{margin-top:6px}
-.menu dl div{margin:0;padding:12px 0;border-radius:0;border-bottom:1px solid var(--line)}
-.menu dt{font-weight:600}
-.menu dd{text-align:right;font-weight:700}
+.menu dl,#kids-menu dl{margin-top:6px}
+.menu dl div,#kids-menu dl div{margin:0;padding:12px 0;border-radius:0;border-bottom:1px solid var(--line)}
+.menu dt,#kids-menu dt{font-weight:600}
+.menu dd,#kids-menu dd{text-align:right;font-weight:700}
 .menu .tba{font-weight:400;color:var(--soft)}
 .directions{padding-block:32px 48px}
 .directions .card{display:grid;gap:16px}
@@ -152,3 +152,9 @@ input,select{min-height:54px;-webkit-appearance:none;appearance:none}
 select{padding-right:44px;background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(-45deg,transparent 50%,var(--soft) 50%);background-size:7px 7px;background-position:right 25px center,right 18px center;background-repeat:no-repeat}
 .result{margin-top:14px;font-weight:600}
 .btn:disabled{opacity:.6;cursor:default}
+.kids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:clamp(20px,4vw,56px)}
+.kid-art{width:100%;max-height:400px}
+.kids p{margin-top:12px;font-size:18px}
+#kids-menu{margin:10px 0 0}
+.kids .note{margin:12px 0 22px;font-size:14px}
+@media(max-width:760px){.kids{grid-template-columns:minmax(0,1fr)}.kid-art{height:240px}}
