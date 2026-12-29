@@ -7,7 +7,6 @@ const number = SALON.phone.replace(/[^\d+]/g, "");
 const place = encodeURIComponent(SALON.name + ", " + SALON.address);
 const links = {
   tel: "tel:" + number,
-  sms: SALON.textPhone && "sms:" + SALON.textPhone.replace(/[^\d+]/g, ""),
   mail: SALON.email && "mailto:" + SALON.email,
   map: "directions.html",
   google: "https://www.google.com/maps/dir/?api=1&destination=" + place,

@@ -1,7 +1,5 @@
 {
-  $$("[data-message]").forEach((el) => (el.hidden = !links.sms && !links.mail));
-  $("#send-sms").hidden = !links.sms;
-  $("#send-mail").hidden = !links.mail;
+  $$("[data-message]").forEach((el) => (el.hidden = !SALON.bookingLink));
 
   // Price list
   const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
@@ -124,13 +122,40 @@
     $("#review-list").append(card);
   }
 
-  // The form hands the message to the visitor's own texting or email app
-  $("#form").addEventListener("submit", (e) => {
+  // Appointment requests go to the salon's own script, which emails them (see booking/)
+  for (const { items } of SALON.prices) for (const { name } of items) $("#service").append(make("option", name));
+  const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const weekday = (d) => d.toLocaleDateString("en-US", { weekday: "long" });
+  const picked = () => new Date($("#day").value + "T12:00:00");
+  $("#day").min = isoDay(now);
+  $("#day").addEventListener("input", () => {
+    if (!$("#day").value) return;
+    const name = weekday(picked());
+    const span = SALON.hours?.[name];
+    const before = $("#time").value;
+    $("#day").setCustomValidity(span ? "" : `We're closed on ${name}. Please pick another day.`);
+    $("#time").replaceChildren(new Option("Choose a time", ""));
+    if (!span) return $("#day").reportValidity();
+    const earliest = $("#day").value === isoDay(now) ? time : 0;
+    for (let m = mins(span[0]); m < mins(span[1]); m += 30) {
+      if (m > earliest) $("#time").append(new Option(pretty(`${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`)));
+    }
+    $("#time").value = [...$("#time").options].some((o) => o.value === before) ? before : "";
+  });
+  $("#form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const when = $("#when").value.trim();
-    const body = `Hi, this is ${$("#name").value.trim()}. ${$("#text").value.trim()}${when ? `\nPreferred time: ${when}` : ""}`;
-    location.href = e.submitter?.value === "mail"
-      ? `${links.mail}?subject=${encodeURIComponent("Appointment request")}&body=${encodeURIComponent(body)}`
-      : `${links.sms}?&body=${encodeURIComponent(body)}`;
+    const data = new URLSearchParams(new FormData(e.target));
+    data.set("day", picked().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }));
+    $("#send").disabled = true;
+    $("#result").textContent = "Sending...";
+    try {
+      const answer = await (await fetch(SALON.bookingLink, { method: "POST", body: data })).json();
+      if (!answer.ok) throw new Error("not sent");
+      e.target.reset();
+      $("#result").textContent = "Got it! We'll contact you to confirm. You're not booked until you hear from us.";
+    } catch {
+      $("#result").textContent = `We couldn't confirm that your request was sent. Please call us at ${SALON.phone}.`;
+    }
+    $("#send").disabled = false;
   });
 }

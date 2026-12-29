@@ -8,11 +8,12 @@ const SALON = {
   address: "3290 Thompson Bridge Rd, Gainesville, GA 30506",
   landmark: "In Creek Stone Center",
 
-  // The message form appears once there is an email or a number that gets texts.
-  // The main phone is a landline, so do not put it in textPhone.
-  // The "Email us" button also appears once there is an email.
+  // Online booking requests. Follow booking/README.md, then paste the link that
+  // ends in /exec here. The form and the "Email us" button appear once it is set.
+  bookingLink: "",
+
+  // Optional: shows this address publicly under "Find us".
   email: "",
-  textPhone: "",
 
   // Leave as "" to hide a link
   instagram: "",
