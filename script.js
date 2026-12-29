@@ -6,11 +6,13 @@
   for (const { group, items } of SALON.prices) {
     const box = document.createElement("div");
     const list = document.createElement("dl");
-    for (const { name, price } of items) {
+    for (const { name, price, about } of items) {
       const row = document.createElement("div");
       const dd = make("dd", price || "Call for price");
       if (!price) dd.className = "tba";
-      row.append(make("dt", name), dd);
+      const dt = make("dt", name);
+      if (about) dt.append(make("small", about));
+      row.append(dt, dd);
       list.append(row);
     }
     box.append(make("h3", group), list);
@@ -123,7 +125,12 @@
   }
 
   // Appointment requests go to the salon's own script, which emails them (see booking/)
-  for (const { items } of SALON.prices) for (const { name } of items) $("#service").append(make("option", name));
+  for (const { group, items } of SALON.prices) {
+    const set = document.createElement("optgroup");
+    set.label = group;
+    for (const { name } of items) set.append(new Option(name, `${group}: ${name}`));
+    $("#service").append(set);
+  }
   const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const weekday = (d) => d.toLocaleDateString("en-US", { weekday: "long" });
   const picked = () => new Date($("#day").value + "T12:00:00");

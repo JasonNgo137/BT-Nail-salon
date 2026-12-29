@@ -36,15 +36,65 @@ const SALON = {
   // Example: { name: "Manicure", price: "$20" } or price: "$45 and up"
   // Add more groups by copying a whole { group: ..., items: [...] } block.
   prices: [
-    { group: "Nails", items: [
-      { name: "Acrylic nails", price: "" },
-      { name: "Pink & white", price: "" },
+    { group: "Manicures", items: [
+      { name: "Classic manicure", price: "$13", about: "Shaping, cuticle trim, hand and arm massage, and polish" },
+      { name: "Deluxe manicure", price: "$18", about: "Classic manicure plus a sugar scrub and mud mask" },
     ] },
-    { group: "Hands and feet", items: [
-      { name: "Manicure", price: "" },
-      { name: "Spa pedicure", price: "" },
+    { group: "Pedicures", items: [
+      { name: "Classic pedicure", price: "$25", about: "Soak in a spa chair, shaping, cuticle trim, light exfoliation, massage, hot towels and polish" },
+      { name: "Pedicure with callus removal", price: "$30", about: "Classic pedicure plus callus remover" },
+      { name: "OPI deluxe pedicure", price: "$35", about: "Adds callus remover, a longer massage, and scrub, mask and lotion in your choice of scent" },
+      { name: "Extra OPI deluxe pedicure", price: "$40", about: "OPI deluxe plus a hot stone leg and foot massage" },
+    ] },
+    { group: "SNS dipping powder", items: [
+      { name: "Full set, color", price: "$35+" },
+      { name: "Full set, French", price: "$45+" },
+    ] },
+    { group: "Shellac gel polish", items: [
+      { name: "Gel manicure, color", price: "$30" },
+      { name: "Gel manicure, French", price: "$35" },
+      { name: "Gel polish change, color", price: "$25" },
+      { name: "Gel polish change, French", price: "$30" },
+      { name: "Gel on toes, color", price: "$25" },
+      { name: "Gel on toes, French", price: "$30" },
+      { name: "Gel removal", price: "$8" },
+      { name: "Gel removal with manicure", price: "$18" },
+    ] },
+    { group: "Full sets", items: [
+      { name: "Acrylic", price: "$25" },
+      { name: "UV gel", price: "$30+" },
+      { name: "White tip with clear gel", price: "$33" },
+      { name: "Solar nails (pink and white)", price: "$45+" },
+    ] },
+    { group: "Fill-ins", items: [
+      { name: "Acrylic", price: "$20+" },
+      { name: "White tip", price: "$25+" },
+      { name: "Solar nails (pink and white)", price: "$40+" },
+    ] },
+    { group: "Kids under 10", items: [
+      { name: "Manicure", price: "$10+" },
+      { name: "Pedicure", price: "$20+" },
+      { name: "Polish change, color", price: "$7" },
+      { name: "Polish change, French or American", price: "$8" },
+    ] },
+    { group: "Extras", items: [
+      { name: "Polish change with cut, color", price: "$10" },
+      { name: "Polish change with cut, French or American", price: "$15" },
+      { name: "Nail repair", price: "$4 each" },
+      { name: "Take off", price: "$10+" },
+      { name: "Nail art", price: "$5+" },
+    ] },
+    { group: "Waxing", items: [
+      { name: "Eyebrows", price: "$8" },
+      { name: "Lip", price: "$6" },
+      { name: "Chin", price: "$6" },
+      { name: "Face", price: "$30" },
+      { name: "Underarms", price: "$20" },
+      { name: "Lower legs", price: "$35+" },
     ] },
   ],
+  // Set this to "" once the salon confirms every price is current.
+  pricesNote: "Prices may have changed. Please call to confirm. A + means the price starts there.",
 
   // Real Google reviews, copied word for word. Newest first.
   // To add one, copy a line and change the text and name.
