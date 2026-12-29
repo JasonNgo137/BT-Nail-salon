@@ -49,14 +49,36 @@
     : span ? "Closed for the day" : "Closed today";
 
   // Photos: a drawing stands in until the image file exists
-  const colors = [["#eed8cb", "#c97b78"], ["#d3a090", "#fff6f0"], ["#f0ddd2", "#a8655a"], ["#e2b9ab", "#a81f28"], ["#b98273", "#f8dfd5"], ["#efdccf", "#e3a79b"]];
+  const shapes = {
+    almond: "M106 212C106 256 194 256 194 212V136C194 86 168 36 150 28C132 36 106 86 106 136Z",
+    coffin: "M106 212C106 256 194 256 194 212V130L178 34Q177 28 171 28H129Q123 28 122 34L106 130Z",
+    short: "M106 212C106 256 194 256 194 212V142C194 100 176 88 150 88S106 100 106 142Z",
+  };
+  // shape, polish, French tip color (or ""), skin, background
+  const sets = [
+    ["almond", "#c01f2b", "", "#edc3a8", "#f3e2d8"],
+    ["coffin", "#f3c9bd", "#fffdfa", "#e3ae90", "#8d4a48"],
+    ["short", "#651a26", "", "#f0cbb3", "#e3b9ab"],
+    ["almond", "#fffaf5", "", "#b67c5b", "#7a2430"],
+    ["short", "#f3c9bd", "#c01f2b", "#edc3a8", "#d9a99b"],
+    ["coffin", "#651a26", "", "#e3ae90", "#f0ddd2"],
+  ];
   const nail = (i) => {
-    const [bg, polish] = colors[i % colors.length];
-    return `<rect width="300" height="300" fill="${bg}"/>
+    const [shape, polish, tip, skin, bg] = sets[i % sets.length];
+    const d = shapes[shape];
+    return `<clipPath id="nail-${i}"><path d="${d}"/></clipPath>
+      <rect width="300" height="300" fill="${bg}"/>
       <g transform="rotate(24 150 150)">
-        <path d="M88 380V120C88 20 212 20 212 120V380Z" fill="${polish}"/>
-        <path d="M170 52C200 66 212 88 212 120V380H176C190 280 192 130 170 52Z" fill="#5c332c" fill-opacity=".14"/>
-        <path d="M110 210V124C110 96 118 78 132 68" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="11" stroke-linecap="round"/>
+        <path d="M86 420V196C86 116 214 116 214 196V420Z" fill="${skin}"/>
+        <path d="M188 146Q214 160 214 196V420H184Q200 280 188 146Z" fill="#5c2a1c" fill-opacity=".14"/>
+        <path d="M112 330Q150 342 188 330M118 344Q150 354 182 344" fill="none" stroke="#5c2a1c" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>
+        <path d="${d}" fill="#5c2a1c" fill-opacity=".2" transform="translate(5 6)"/>
+        <g clip-path="url(#nail-${i})">
+          <path d="${d}" fill="${polish}"/>
+          ${tip ? `<path d="M90 0H210V${shape === "short" ? 134 : 120}Q150 ${shape === "short" ? 96 : 76} 90 ${shape === "short" ? 134 : 120}Z" fill="${tip}"/>` : ""}
+          <path d="M172 20C196 90 196 180 170 260H210V20Z" fill="#2a0a0c" fill-opacity=".12"/>
+          <path d="M122 206V146C122 124 126 110 134 ${shape === "short" ? 106 : 88}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="9" stroke-linecap="round"/>
+        </g>
       </g>`;
   };
   const bottles = (y, from) => [0, 1, 2, 3, 4, 5, 6].map((n) => `<g transform="translate(${36 + n * 34} ${y})">
