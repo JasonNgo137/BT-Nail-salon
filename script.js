@@ -6,9 +6,9 @@
   const number = SALON.phone.replace(/[^\d+]/g, "");
   const links = {
     tel: "tel:" + number,
-    sms: "sms:" + number,
-    mail: "mailto:" + SALON.email,
-    map: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("BT Nail Salon, " + SALON.address),
+    sms: SALON.textPhone && "sms:" + SALON.textPhone.replace(/[^\d+]/g, ""),
+    mail: SALON.email && "mailto:" + SALON.email,
+    map: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SALON.name + ", " + SALON.address),
     instagram: SALON.instagram,
     facebook: SALON.facebook,
   };
@@ -19,7 +19,9 @@
     if (url.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
   });
   $$("[data-text]").forEach((el) => (el.textContent = SALON[el.dataset.text]));
-  $$("[data-sample]").forEach((el) => (el.hidden = !SALON.sample));
+  $$("[data-message]").forEach((el) => (el.hidden = !links.sms && !links.mail));
+  $("#send-sms").hidden = !links.sms;
+  $("#send-mail").hidden = !links.mail;
   $("#year").textContent = new Date().getFullYear();
 
   // Hours, and whether the salon is open right now
@@ -30,7 +32,7 @@
     const [h, m] = t.split(":").map(Number);
     return `${h % 12 || 12}${m ? ":" + String(m).padStart(2, "0") : ""} ${h < 12 ? "am" : "pm"}`;
   };
-  for (const [day, span] of Object.entries(SALON.hours)) {
+  for (const [day, span] of Object.entries(SALON.hours || {})) {
     const row = document.createElement("div");
     const dt = document.createElement("dt");
     const dd = document.createElement("dd");
@@ -40,9 +42,11 @@
     row.append(dt, dd);
     $("#hours").append(row);
   }
-  const span = SALON.hours[today];
+  const span = SALON.hours?.[today];
   const time = now.getHours() * 60 + now.getMinutes();
   const open = span && time >= mins(span[0]) && time < mins(span[1]);
+  $("#status").hidden = $("#hours").hidden = !SALON.hours;
+  $("#ask-hours").hidden = !!SALON.hours;
   $("#status").classList.toggle("open", !!open);
   $("#status").textContent = open ? `Open until ${pretty(span[1])}`
     : span && time < mins(span[0]) ? `Opens today at ${pretty(span[0])}`

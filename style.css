@@ -84,6 +84,7 @@ dl{margin:18px 0 0}
 dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;margin-inline:-14px;border-radius:16px}
 dl .today{background:var(--field);font-weight:700}
 dd{margin:0;font-variant-numeric:tabular-nums}
+.ask{display:grid;gap:20px;justify-items:start;margin-top:18px}
 .contact{display:flex;flex-direction:column}
 .contact h2{margin-bottom:12px}
 .row{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font-weight:600}

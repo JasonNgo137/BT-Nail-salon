@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BT Nail Salon</title>
-<meta name="description" content="Call, text or visit BT Nail Salon. Hours, directions and photos.">
+<title>B T Nail &amp; Tan</title>
+<meta name="description" content="B T Nail &amp; Tan, nail salon at 3290 Thompson Bridge Rd, Gainesville, GA. Call (770) 287-7777.">
 <meta name="theme-color" content="#f7a99b" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#3a0a18" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='2' width='10' height='14' rx='3' fill='%233a0a18'/%3E%3Crect x='5' y='14' width='22' height='16' rx='6' fill='%23d81e46'/%3E%3C/svg%3E">
@@ -27,12 +27,12 @@
 </svg>
 
 <header class="glass nav">
-  <a class="brand" href="#top">BT Nail Salon</a>
+  <a class="brand" href="#top">B T Nail &amp; Tan</a>
   <nav aria-label="Main">
     <a href="#salon">Salon</a>
     <a href="#nails">Nails</a>
     <a href="#visit">Visit</a>
-    <a href="#message">Message</a>
+    <a href="#message" data-message>Message</a>
   </nav>
   <a class="btn main" data-link="tel">Call</a>
 </header>
@@ -41,14 +41,13 @@
   <section class="hero">
     <div class="glass intro">
       <p class="status" id="status"></p>
-      <h1>BT Nail Salon</h1>
-      <p class="lead">Call or text to book your next set, or stop by and see us.</p>
+      <h1>B T Nail &amp; Tan</h1>
+      <p class="lead">Nail salon in Gainesville, Georgia. Call to book your next set, or stop by and see us.</p>
       <div class="actions">
         <a class="btn main" data-link="tel">Call <span data-text="phone"></span></a>
         <a class="btn" data-link="sms">Text us</a>
         <a class="btn" data-link="map">Directions</a>
       </div>
-      <p class="note" data-sample>Sample contact details. Edit them in config.js.</p>
     </div>
 
     <svg class="bottles" viewBox="0 0 560 560" role="img" aria-label="Three bottles of nail polish">
@@ -90,10 +89,14 @@
     <div class="glass card">
       <h2>Hours</h2>
       <dl id="hours"></dl>
+      <div class="ask" id="ask-hours">
+        <p>Give us a call and we'll tell you when we're open.</p>
+        <a class="btn" data-link="tel">Call for hours</a>
+      </div>
     </div>
     <div class="glass card contact">
       <h2>Find us</h2>
-      <a class="row" data-link="map"><small>Address</small><span data-text="address"></span></a>
+      <a class="row" data-link="map"><small>Address</small><span data-text="address"></span><small data-text="landmark"></small></a>
       <a class="row" data-link="tel"><small>Phone</small><span data-text="phone"></span></a>
       <a class="row" data-link="mail"><small>Email</small><span data-text="email"></span></a>
       <a class="row" data-link="instagram"><small>Instagram</small><span>See our latest sets</span></a>
@@ -102,7 +105,7 @@
     </div>
   </section>
 
-  <section id="message">
+  <section id="message" data-message>
     <form class="glass card" id="form">
       <div>
         <h2>Send a message</h2>
@@ -113,8 +116,8 @@
         <label for="when">Preferred day and time<input id="when" placeholder="Friday after 3"></label>
         <label class="wide" for="text">Message<textarea id="text" rows="4" required placeholder="Gel manicure for two"></textarea></label>
         <div class="actions wide">
-          <button class="btn main" value="sms">Send as text</button>
-          <button class="btn" value="mail">Send as email</button>
+          <button class="btn main" value="sms" id="send-sms">Send as text</button>
+          <button class="btn" value="mail" id="send-mail">Send as email</button>
         </div>
       </div>
     </form>
@@ -122,7 +125,7 @@
 </main>
 
 <footer>
-  <span>© <span id="year"></span> BT Nail Salon</span>
+  <span>© <span id="year"></span> B T Nail &amp; Tan</span>
   <span data-text="address"></span>
 </footer>
 
