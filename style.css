@@ -95,6 +95,12 @@ dd{margin:0;font-variant-numeric:tabular-nums}
 .directions iframe{width:100%;height:min(460px,60svh);border:1px solid var(--edge);border-radius:28px;background:var(--field)}
 .inline{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .card .note{margin-top:14px}
+.reviews{columns:2;column-gap:14px}
+.reviews figure{margin:0 0 14px;padding:clamp(22px,2.6vw,32px);border-radius:32px;break-inside:avoid;display:inline-block;width:100%}
+.reviews blockquote{margin:0;font-size:18px}
+.reviews figcaption{margin-top:14px;font-weight:700}
+.reviews small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.more{margin-top:8px}
 .ask{display:grid;gap:20px;justify-items:start;margin-top:18px}
 .contact{display:flex;flex-direction:column}
 .contact h2{margin-bottom:12px}
@@ -127,6 +133,7 @@ footer{display:flex;flex-wrap:wrap;gap:4px 28px;margin-bottom:max(28px,env(safe-
   .card{border-radius:32px}
   .tile figcaption{left:10px;bottom:10px;padding:5px 11px;font-size:13px}
 }
+@media(max-width:760px){.nav nav:has(a:nth-child(3)){display:none}.reviews{columns:1}}
 @media(max-width:560px){
   .nav nav{display:none}
   .fields{grid-template-columns:minmax(0,1fr)}

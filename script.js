@@ -92,6 +92,16 @@
   showPhotos(SALON.interior, "#interior-photos", (i) => rooms[i % rooms.length]);
   showPhotos(SALON.nails, "#nail-photos", nail);
 
+  // Reviews
+  for (const { name, about, text } of SALON.reviews) {
+    const card = document.createElement("figure");
+    const by = make("figcaption", name);
+    card.className = "glass";
+    by.append(make("small", about ? `${about}, Google review` : "Google review"));
+    card.append(make("blockquote", `“${text}”`), by);
+    $("#review-list").append(card);
+  }
+
   // The form hands the message to the visitor's own texting or email app
   $("#form").addEventListener("submit", (e) => {
     e.preventDefault();

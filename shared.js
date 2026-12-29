@@ -12,6 +12,7 @@ const links = {
   map: "directions.html",
   google: "https://www.google.com/maps/dir/?api=1&destination=" + place,
   apple: "https://maps.apple.com/?daddr=" + place,
+  listing: SALON.googleListing,
   instagram: SALON.instagram,
   facebook: SALON.facebook,
 };
