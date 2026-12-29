@@ -10,6 +10,7 @@ const SALON = {
 
   // The message form appears once there is an email or a number that gets texts.
   // The main phone is a landline, so do not put it in textPhone.
+  // The "Email us" button also appears once there is an email.
   email: "",
   textPhone: "",
 

@@ -1,28 +1,7 @@
 {
-  const $ = (s) => document.querySelector(s);
-  const $$ = (s) => document.querySelectorAll(s);
-
-  // Contact links and text, filled from config.js
-  const number = SALON.phone.replace(/[^\d+]/g, "");
-  const links = {
-    tel: "tel:" + number,
-    sms: SALON.textPhone && "sms:" + SALON.textPhone.replace(/[^\d+]/g, ""),
-    mail: SALON.email && "mailto:" + SALON.email,
-    map: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SALON.name + ", " + SALON.address),
-    instagram: SALON.instagram,
-    facebook: SALON.facebook,
-  };
-  $$("[data-link]").forEach((a) => {
-    const url = links[a.dataset.link];
-    if (!url) return (a.hidden = true);
-    a.href = url;
-    if (url.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
-  });
-  $$("[data-text]").forEach((el) => (el.textContent = SALON[el.dataset.text]));
   $$("[data-message]").forEach((el) => (el.hidden = !links.sms && !links.mail));
   $("#send-sms").hidden = !links.sms;
   $("#send-mail").hidden = !links.mail;
-  $("#year").textContent = new Date().getFullYear();
 
   // Price list
   const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });

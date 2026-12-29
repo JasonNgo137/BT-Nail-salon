@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Directions to B T Nail &amp; Tan</title>
+<meta name="description" content="B T Nail &amp; Tan, nail salon at 3290 Thompson Bridge Rd, Gainesville, GA. Call (770) 287-7777.">
+<meta name="theme-color" content="#efe5d8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10152a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='2' width='10' height='14' rx='3' fill='%231b2440'/%3E%3Crect x='5' y='14' width='22' height='16' rx='6' fill='%23cc1f2b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+<!-- Ribbons of polish behind the glass -->
+<svg class="backdrop" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop class="a1"/><stop offset="1" class="a2"/></linearGradient>
+    <linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop class="b1"/><stop offset="1" class="b2"/></linearGradient>
+    <linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop class="c1"/><stop offset="1" class="c2"/></linearGradient>
+  </defs>
+  <path fill="url(#r3)" d="M-50 210C260 40 470 330 800 200S1270-60 1500 90V480C1250 330 1090 560 780 520S240 400-50 590Z"/>
+  <path fill="url(#r1)" d="M-50 520C220 380 420 640 720 590S1180 330 1500 470V760C1230 640 1030 860 720 830S230 690-50 830Z"/>
+  <path class="shine" d="M-50 545C220 405 420 665 720 615S1180 355 1500 495"/>
+  <path fill="url(#r2)" d="M-50 790C210 690 440 880 740 840S1220 690 1500 760V950H-50Z"/>
+  <path class="shine" d="M-50 812C210 712 440 902 740 862S1220 712 1500 782"/>
+</svg>
+
+<header class="glass nav">
+  <a class="brand" href="index.html" aria-label="B T Nail &amp; Tan"><span class="oval" aria-hidden="true">BT</span><span class="sign" aria-hidden="true">Nail &amp; Tan</span></a>
+  <nav aria-label="Main"><a href="index.html">Home</a></nav>
+  <a class="btn main" data-link="tel">Call</a>
+</header>
+
+<main class="directions">
+  <div class="glass card">
+    <h1>Directions</h1>
+    <p class="lead" data-text="address"></p>
+    <p data-text="landmark"></p>
+    <div class="actions">
+      <a class="btn main" data-link="google">Open in Google Maps</a>
+      <a class="btn main" data-link="apple">Open in Apple Maps</a>
+    </div>
+    <iframe id="map" title="Map showing the salon" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <p>Can't find us? Call <a class="inline" data-link="tel"><span data-text="phone"></span></a>.</p>
+  </div>
+</main>
+
+<footer>
+  <span>© <span id="year"></span> B T Nail &amp; Tan</span>
+  <span data-text="address"></span>
+</footer>
+
+<script src="config.js?v=3"></script>
+<script src="shared.js?v=3"></script>
+<script>
+$("#map").src = "https://www.google.com/maps?output=embed&z=16&q=" + place;
+</script>
+</body>
+</html>
