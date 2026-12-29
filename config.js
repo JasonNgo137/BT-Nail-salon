@@ -25,6 +25,20 @@ const SALON = {
   // },
   hours: null,
 
+  // Prices. Leave a price as "" and the site says "Call for price".
+  // Example: { name: "Manicure", price: "$20" } or price: "$45 and up"
+  // Add more groups by copying a whole { group: ..., items: [...] } block.
+  prices: [
+    { group: "Nails", items: [
+      { name: "Acrylic nails", price: "" },
+      { name: "Pink & white", price: "" },
+    ] },
+    { group: "Hands and feet", items: [
+      { name: "Manicure", price: "" },
+      { name: "Spa pedicure", price: "" },
+    ] },
+  ],
+
   // Photos live in the images folder. Until a file exists, a drawing shows instead.
   // Add or remove lines to change how many photos there are.
   interior: [
