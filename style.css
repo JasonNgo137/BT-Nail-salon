@@ -1,12 +1,12 @@
 /* Cream, sand, tan and white. Red is saved for the sign and the main buttons. */
 :root{
   color-scheme:light;
-  --bg:#f7f0e5; --ink:#3a2a1e; --soft:#665141;
-  --accent:#b8242d; --on-accent:#fff; --sign:#b8242d;
-  --glass:rgba(255,253,249,.66); --field:rgba(255,255,255,.7);
-  --edge:rgba(255,255,255,.95); --glow:rgba(255,255,255,.55); --line:rgba(58,42,30,.16);
-  --drop:rgba(110,78,45,.24);
-  --a1:#ead7bc; --a2:#d6bc97; --b1:#cbad85; --b2:#b08d64; --c1:#fffefb; --c2:#efe3d0;
+  --bg:#dcc8aa; --ink:#33241a; --soft:#574333;
+  --accent:#a81f28; --on-accent:#fff; --sign:#a81f28;
+  --glass:rgba(249,240,226,.64); --field:rgba(255,250,241,.55);
+  --edge:rgba(255,248,236,.62); --glow:rgba(255,250,241,.22); --line:rgba(51,36,26,.2);
+  --drop:rgba(80,54,28,.32);
+  --a1:#cdb088; --a2:#b5956a; --b1:#a07d54; --b2:#7d5d3b; --c1:#e9dbc3; --c2:#d3bc98;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:104px}

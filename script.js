@@ -49,7 +49,7 @@
     : span ? "Closed for the day" : "Closed today";
 
   // Photos: a drawing stands in until the image file exists
-  const colors = [["#f1e6d5", "#cf9f80"], ["#cdb08a", "#fffdf9"], ["#fffdf9", "#c9a67c"], ["#e3cdb0", "#8f6b4a"], ["#b08d64", "#f5e4d3"], ["#eadcc8", "#e2b9a0"]];
+  const colors = [["#e6d5ba", "#cf9f80"], ["#cdb08a", "#fffdf9"], ["#eadbc3", "#a5835c"], ["#e3cdb0", "#8f6b4a"], ["#b08d64", "#f5e4d3"], ["#eadcc8", "#e2b9a0"]];
   const nail = (i) => {
     const [bg, polish] = colors[i % colors.length];
     return `<rect width="300" height="300" fill="${bg}"/>
@@ -64,14 +64,14 @@
       <rect y="-23" width="22" height="23" rx="6" fill="${["#c9a67c", "#e2b9a0", "#8f6b4a", "#5a4231", "#fffaf2"][(n + from) % 5]}"/></g>`).join("");
   const rooms = [
     // Pedicure chair
-    `<rect width="300" height="300" fill="#f7efe3"/><rect y="222" width="300" height="78" fill="#dcc5a5"/>
+    `<rect width="300" height="300" fill="#eadbc3"/><rect y="222" width="300" height="78" fill="#dcc5a5"/>
       <circle cx="222" cy="92" r="40" fill="#fff" stroke="#a5835c" stroke-width="6"/>
       <ellipse cx="142" cy="262" rx="112" ry="10" fill="#5a4231" fill-opacity=".18"/>
       <path d="M66 104q0-28 28-28t30 28l10 76H76Z" fill="#c9a67c"/><path d="M112 82q12 6 12 22l10 76h-16Z" fill="#a5835c"/>
       <rect x="70" y="172" width="104" height="34" rx="15" fill="#c9a67c"/><rect x="82" y="146" width="80" height="15" rx="7.5" fill="#5a4231"/>
       <path d="M78 204h88v56H78Z" fill="#5a4231"/><path d="M172 216h74l-9 44h-65Z" fill="#fff"/><ellipse cx="209" cy="217" rx="37" ry="7" fill="#e2b9a0"/>`,
     // Polish shelves
-    `<rect width="300" height="300" fill="#efe3d0"/>${[92, 172, 252].map((y, n) => bottles(y, n * 2) + `<rect x="22" y="${y}" width="256" height="9" rx="3" fill="#a5835c"/>`).join("")}`,
+    `<rect width="300" height="300" fill="#e3d0b2"/>${[92, 172, 252].map((y, n) => bottles(y, n * 2) + `<rect x="22" y="${y}" width="256" height="9" rx="3" fill="#a5835c"/>`).join("")}`,
     // Manicure table and lamp
     `<rect width="300" height="300" fill="#dcc5a5"/><rect y="236" width="300" height="64" fill="#5a4231"/>
       <path d="M150 0v66" stroke="#fffdf9" stroke-width="4"/><path d="M104 104q0-42 46-42t46 42Z" fill="#fffdf9"/>
