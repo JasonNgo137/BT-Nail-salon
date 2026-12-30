@@ -10,7 +10,6 @@ function doPost(e) {
     var name = clean(p.name, 80);
     var phone = clean(p.phone, 40);
     var email = clean(p.email, 120);
-    var service = clean(p.service, 80);
     var day = clean(p.day, 40);
     var time = clean(p.time, 40);
     var message = String(p.message || '').trim().slice(0, 1000);
@@ -25,7 +24,6 @@ function doPost(e) {
         'NAME: ' + name,
         'DAY: ' + day,
         'TIME: ' + time,
-        'SERVICE: ' + (service || 'Not chosen'),
         'PHONE: ' + phone,
         'EMAIL: ' + (email || 'None given'),
         '',
@@ -55,6 +53,6 @@ function reply(ok) {
 
 // Press Run on this one once: it asks for permission and sends a test email.
 function sendTest() {
-  var result = doPost({ parameter: { name: 'Test Customer', phone: '770-287-7777', day: 'Friday', time: '3 pm', service: 'Manicure', message: 'This is only a test.' } });
+  var result = doPost({ parameter: { name: 'Test Customer', phone: '770-287-7777', day: 'Friday', time: '3 pm', message: 'This is only a test.' } });
   console.log(result.getContent());
 }

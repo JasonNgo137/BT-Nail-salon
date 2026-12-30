@@ -159,12 +159,6 @@
   }
 
   // Appointment requests go to the salon's own script, which emails them (see booking/)
-  for (const { group, items } of SALON.prices) {
-    const set = document.createElement("optgroup");
-    set.label = group;
-    for (const { name } of items) set.append(new Option(name, `${group}: ${name}`));
-    $("#service").append(set);
-  }
   // No bookingLink yet: the request goes through the customer's email app, or a phone call
   const online = !!(SALON.bookingLink || SALON.email);
   for (const el of $$("[data-online]")) el.hidden = !online;
@@ -227,7 +221,7 @@
     if (!online) return;
     if (!SALON.bookingLink) {
       const f = new FormData(e.target);
-      const body = ["Name: " + f.get("name"), "Phone: " + f.get("phone"), "Day: " + f.get("day"), "Time: " + f.get("time"), "Service: " + (f.get("service") || "Not sure yet"), "Message: " + (f.get("message") || "None")].join("\r\n");
+      const body = ["Name: " + f.get("name"), "Phone: " + f.get("phone"), "Day: " + f.get("day"), "Time: " + f.get("time"), "Message: " + (f.get("message") || "None")].join("\r\n");
       location.href = `mailto:${SALON.email}?subject=${encodeURIComponent(`Appointment request: ${f.get("name")}, ${f.get("day")}, ${f.get("time")}`)}&body=${encodeURIComponent(body)}`;
       $("#result").textContent = `Almost done! Press send in the email that just opened. Nothing opened? Call us at ${SALON.phone}.`;
       return;
