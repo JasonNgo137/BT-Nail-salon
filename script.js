@@ -165,7 +165,6 @@
   for (const el of $$("[data-offline]")) el.hidden = online;
   for (const el of $$("#form label[data-online] :is(input, textarea)")) el.disabled = !online;
   $("#email-soon").hidden = !!SALON.email;
-  if (!SALON.bookingLink) $("label[for=email]").hidden = $("#email").disabled = true; // they write from their own address
 
   // A round choice: a radio button that looks like a chip
   const chip = (name, value, text, label) => {
@@ -216,12 +215,17 @@
     $("#send").textContent = when ? `Request ${when}` : "Send request";
   };
   $("#form").addEventListener("change", label);
+
+  // One way to reach them is enough: a phone number or an email
+  const reachable = () => $("#phone").setCustomValidity($("#phone").value.trim() || $("#email").value.trim() ? "" : "Please add a phone number or an email so we can reach you.");
+  $("#form").addEventListener("input", reachable);
+  reachable();
   $("#form").addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!online) return;
     if (!SALON.bookingLink) {
       const f = new FormData(e.target);
-      const body = ["Name: " + f.get("name"), "Phone: " + f.get("phone"), "Day: " + f.get("day"), "Time: " + f.get("time"), "Message: " + (f.get("message") || "None")].join("\r\n");
+      const body = ["Name: " + f.get("name"), "Phone: " + (f.get("phone").trim() || "None given"), "Email: " + (f.get("email").trim() || "None given"), "Day: " + f.get("day"), "Time: " + f.get("time"), "Message: " + (f.get("message") || "None")].join("\r\n");
       location.href = `mailto:${SALON.email}?subject=${encodeURIComponent(`Appointment request: ${f.get("name")}, ${f.get("day")}, ${f.get("time")}`)}&body=${encodeURIComponent(body)}`;
       $("#result").textContent = `Almost done! Press send in the email that just opened. Nothing opened? Call us at ${SALON.phone}.`;
       return;
@@ -236,6 +240,7 @@
       $("#times").replaceChildren();
       $("#time-hint").hidden = false;
       label();
+      reachable();
       $("#result").textContent = "Got it! We'll contact you to confirm. You're not booked until you hear from us.";
     } catch {
       $("#result").textContent = `We couldn't confirm that your request was sent. Please call us at ${SALON.phone}.`;

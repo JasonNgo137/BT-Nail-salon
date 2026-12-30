@@ -13,7 +13,7 @@ function doPost(e) {
     var day = clean(p.day, 40);
     var time = clean(p.time, 40);
     var message = String(p.message || '').trim().slice(0, 1000);
-    if (!name || !phone || !day || !time) return reply(false);
+    if (!name || !(phone || email) || !day || !time) return reply(false);
     if (email && !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) return reply(false);
 
     var mail = {
@@ -24,7 +24,7 @@ function doPost(e) {
         'NAME: ' + name,
         'DAY: ' + day,
         'TIME: ' + time,
-        'PHONE: ' + phone,
+        'PHONE: ' + (phone || 'None given'),
         'EMAIL: ' + (email || 'None given'),
         '',
         'MESSAGE:',
