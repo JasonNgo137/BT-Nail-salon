@@ -266,3 +266,11 @@ legend span{font-weight:400;color:var(--soft)}
 .wheel span{display:grid;place-items:center;height:44px;scroll-snap-align:center;font-size:20px;font-weight:500;color:var(--soft)}
 #hour span{justify-content:end;padding-right:14px}#minute span{justify-content:start;padding-left:2px}
 .wheel .on{color:#fff;font-weight:700;font-size:22px}
+/* The wheel is a glass drum, with a clear lens over the picked time */
+.wheels{border-radius:30px;border-color:rgba(255,255,255,.7);background:linear-gradient(180deg,rgba(120,50,45,.13),rgba(255,255,255,.42) 32%,rgba(255,255,255,.42) 68%,rgba(120,50,45,.13));-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 2px 5px rgba(90,30,30,.16),inset 0 -1px 1px rgba(255,255,255,.9),0 14px 28px -16px rgba(110,40,40,.45)}
+.wheels{isolation:isolate}.wheels::before{z-index:1;inset:41px 7px auto;height:50px;border-radius:99px;pointer-events:none;border:1px solid rgba(255,255,255,.95);background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.04) 34%,rgba(255,255,255,.04) 70%,rgba(255,255,255,.3));box-shadow:inset 0 2px 2px rgba(255,255,255,.95),inset 0 -3px 6px rgba(200,95,95,.2),inset 9px 0 12px -9px rgba(255,255,255,.95),inset -9px 0 12px -9px rgba(225,120,115,.45),0 7px 16px -5px rgba(100,35,35,.4)}
+.wheel{-webkit-mask:linear-gradient(transparent,#000 36%,#000 64%,transparent);mask:linear-gradient(transparent,#000 36%,#000 64%,transparent)}
+.wheel .on{color:var(--maroon);font-size:25px}
+.wheel:focus-visible{outline:0}
+.wheels:has(.wheel:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.calendar input:checked+span{box-shadow:inset 0 2px 2px rgba(255,255,255,.6),inset 0 -3px 6px rgba(60,5,12,.35),0 7px 14px -5px rgba(120,20,30,.6)}
