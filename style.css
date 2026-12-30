@@ -193,7 +193,7 @@ footer{background:var(--brown);color:#fff6f0;padding:clamp(36px,5vw,60px) 0 max(
   .bignumber{order:0;margin-top:0;font-size:22.5vw;flex-direction:column;align-items:flex-start}
   .intro .btn{flex:0 1 auto}
 }
-@media(max-width:560px){.tabs{gap:8px}.tab{font-size:14.5px}.sheet{padding:24px 20px}.callpill{width:100%}.hero .actions .btn{flex:1}}
+@media(max-width:560px){.sheet{padding:24px 20px}.callpill{width:100%}.hero .actions .btn{flex:1}}
 .pin{background:radial-gradient(120% 110% at 50% 15%,#8a6a5e,#5b3d34 50%,#3a2822)}
 .hero .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px}
 .hero .callpill{width:100%;padding-right:20px}
@@ -215,7 +215,6 @@ footer{background:var(--brown);color:#fff6f0;padding:clamp(36px,5vw,60px) 0 max(
 }
 @media(max-width:350px){.nav nav a{font-size:13.5px;padding:0 2px}}
 .menu.one{columns:1}
-@media(max-width:560px){.tab{font-size:14.5px;padding-inline:4px}}
 .hero .pick{grid-column:1/-1}
 .tab[aria-pressed=true]{background:linear-gradient(160deg,#c23a42,#a81f28 45%,#7a1720);color:#fff;outline:0;border-color:rgba(255,255,255,.45);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.55),0 10px 20px -8px rgba(120,20,30,.55)}
 .tab{transition:transform .15s}.tab:active{transform:scale(.95)}
@@ -238,15 +237,14 @@ legend span{font-weight:400;color:var(--soft)}
 .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
 .times:empty{display:none}
 #send,#call-time{white-space:normal;text-align:center;padding-block:12px}
+/* Phones and tablets: one row of pills to swipe, running off the edge so it's clear there is more */
 @media(max-width:900px){
-  .tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-  .tab{min-height:78px;padding:9px 2px;border-radius:18px;gap:4px;font-size:14px}
-  .tab .emoji{font-size:22px;letter-spacing:0}
-  .tab:first-child{grid-column:1/-1;flex-direction:row;gap:12px;min-height:64px;border-radius:24px;font-size:20px}
-  .tab:first-child .emoji{font-size:30px}
+  .tabs{display:flex;gap:8px;margin:20px -16px 8px;padding:6px 16px 14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;overscroll-behavior-x:contain;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;flex-direction:row;gap:8px;min-height:48px;padding:0 18px 0 14px;border-radius:99px;font-size:16px;white-space:nowrap;scroll-snap-align:start}
+  .tab .emoji{font-size:20px;letter-spacing:0}
 }
 @media(max-width:560px){
-  .tab{font-size:12.5px;justify-content:flex-start}.tab:first-child{justify-content:center}
   .hero .actions{gap:10px;max-width:none}
   .hero .callpill{gap:8px;padding:6px 10px 6px 6px;font-size:16px}
   .hero .well{width:48px;height:48px}.hero .dome{width:38px;height:38px}.hero .dome svg{width:18px;height:18px}
@@ -257,5 +255,5 @@ legend span{font-weight:400;color:var(--soft)}
   #send,#call-time{width:100%}
 }
 @media(max-width:380px){.hero .callpill{gap:6px;padding-right:6px;font-size:15px}.hero .well{width:42px;height:42px}.hero .dome{width:33px;height:33px}}
-@media(max-width:350px){.hero .callpill{gap:5px;font-size:13px}.hero .well{width:36px;height:36px}.hero .dome{width:28px;height:28px}.tab{font-size:11.5px}.tab .emoji{font-size:17px;white-space:nowrap}}
-@media(min-width:351px) and (max-width:560px){.tab:not(:first-child) .emoji{font-size:20px;white-space:nowrap}}
+@media(max-width:350px){.hero .callpill{gap:5px;font-size:13px}.hero .well{width:36px;height:36px}.hero .dome{width:28px;height:28px}}
+@media(max-width:560px){.tabs{gap:7px}.tab{gap:6px;padding:0 13px 0 10px;font-size:15px}.tab .emoji{font-size:18px}}

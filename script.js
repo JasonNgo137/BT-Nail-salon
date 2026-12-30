@@ -44,7 +44,11 @@
     button.dataset.choice = choice;
     button.type = "button";
     button.className = "tab";
-    button.addEventListener("click", () => show(choice));
+    button.addEventListener("click", () => {
+      show(choice);
+      const row = $("#tabs"); // slide the picked pill, and a peek of the next ones, into view
+      row.scrollTo({ left: button.offsetLeft - row.offsetLeft - 60, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
     $("#tabs").append(button);
   });
   show(ALL);
