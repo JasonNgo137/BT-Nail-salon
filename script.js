@@ -67,7 +67,7 @@
   const isHoliday = {
     "New Year's Day": (d) => d.getMonth() === 0 && d.getDate() === 1,
     "Memorial Day": (d) => d.getMonth() === 4 && d.getDay() === 1 && d.getDate() > 24,
-    "Independence Day": (d) => d.getMonth() === 6 && d.getDate() === 4,
+    "July 4th": (d) => d.getMonth() === 6 && d.getDate() === 4,
     "Labor Day": (d) => d.getMonth() === 8 && nth(d, 1, 1),
     "Thanksgiving": (d) => d.getMonth() === 10 && nth(d, 4, 4),
     "Christmas Eve": (d) => d.getMonth() === 11 && d.getDate() === 24,

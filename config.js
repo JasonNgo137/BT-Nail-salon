@@ -34,8 +34,8 @@ const SALON = {
   hoursNote: "Other holiday hours may be different, so call first.",
 
   // Closed on these every year. The dates work themselves out. You can also add
-  // "Memorial Day", "Independence Day", "Labor Day" or "Christmas Eve".
-  holidays: ["New Year's Day", "Thanksgiving", "Christmas"],
+  // "Memorial Day", "Labor Day" or "Christmas Eve".
+  holidays: ["New Year's Day", "July 4th", "Thanksgiving", "Christmas"],
 
   // One-time days off, like vacation: ["2027-08-02", "2027-08-03"]
   closedDays: [],
