@@ -31,7 +31,14 @@ const SALON = {
     Saturday:  ["09:00", "19:00"],
     Sunday:    null,
   },
-  hoursNote: "Holiday hours may be different, so call first.",
+  hoursNote: "Other holiday hours may be different, so call first.",
+
+  // Closed on these every year. The dates work themselves out. You can also add
+  // "Memorial Day", "Independence Day", "Labor Day" or "Christmas Eve".
+  holidays: ["New Year's Day", "Thanksgiving", "Christmas"],
+
+  // One-time days off, like vacation: ["2027-08-02", "2027-08-03"]
+  closedDays: [],
   timeZone: "America/New_York",
 
   // Prices. Leave a price as "" and the site says "Call for price".

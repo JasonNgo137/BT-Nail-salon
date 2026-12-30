@@ -62,17 +62,35 @@
     const [h, m] = t.split(":").map(Number);
     return `${h % 12 || 12}${m ? ":" + String(m).padStart(2, "0") : ""} ${h < 12 ? "am" : "pm"}`;
   };
+  // Days off: yearly holidays and one-time closed days from config.js
+  const nth = (date, weekday, n) => date.getDay() === weekday && Math.ceil(date.getDate() / 7) === n;
+  const isHoliday = {
+    "New Year's Day": (d) => d.getMonth() === 0 && d.getDate() === 1,
+    "Memorial Day": (d) => d.getMonth() === 4 && d.getDay() === 1 && d.getDate() > 24,
+    "Independence Day": (d) => d.getMonth() === 6 && d.getDate() === 4,
+    "Labor Day": (d) => d.getMonth() === 8 && nth(d, 1, 1),
+    "Thanksgiving": (d) => d.getMonth() === 10 && nth(d, 4, 4),
+    "Christmas Eve": (d) => d.getMonth() === 11 && d.getDate() === 24,
+    "Christmas": (d) => d.getMonth() === 11 && d.getDate() === 25,
+  };
+  const holidays = SALON.holidays.filter((name) => isHoliday[name]);
+  const holidayOn = (d) => holidays.find((name) => isHoliday[name](d));
+  const iso = (d) => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+  const hoursOn = (d) => holidayOn(d) || SALON.closedDays.includes(iso(d)) ? null
+    : SALON.hours?.[d.toLocaleDateString("en-US", { weekday: "long" })];
+  if (holidays.length) $("[data-text=hoursNote]").prepend(`Closed on ${new Intl.ListFormat("en-US").format(holidays)}. `);
   for (const [day, span] of Object.entries(SALON.hours || {})) {
     const row = document.createElement("div");
     const dt = document.createElement("dt");
     const dd = document.createElement("dd");
     dt.textContent = day;
-    dd.textContent = span ? `${pretty(span[0])} – ${pretty(span[1])}` : "Closed";
+    const off = day === today && !hoursOn(now); // a holiday changes today's row
+    dd.textContent = span && !off ? `${pretty(span[0])} – ${pretty(span[1])}` : "Closed";
     if (day === today) row.className = "today";
     row.append(dt, dd);
     $("#hours").append(row);
   }
-  const span = SALON.hours?.[today];
+  const span = hoursOn(now);
   const time = now.getHours() * 60 + now.getMinutes();
   const open = span && time >= mins(span[0]) && time < mins(span[1]);
   $("#status").hidden = $("#hours").hidden = !SALON.hours;
@@ -80,7 +98,8 @@
   $("#status").classList.toggle("open", !!open);
   $("#status").textContent = open ? `Open until ${pretty(span[1])}`
     : span && time < mins(span[0]) ? `Opens today at ${pretty(span[0])}`
-    : span ? "Closed for the day" : "Closed today";
+    : span ? "Closed for the day"
+    : holidayOn(now) ? `Closed today for ${holidayOn(now)}` : "Closed today";
 
   // Photos: a drawing stands in until the image file exists
   const shapes = {
@@ -178,7 +197,7 @@
   };
   const longDay = (d) => d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
   const slots = (d) => {
-    const span = SALON.hours?.[d.toLocaleDateString("en-US", { weekday: "long" })];
+    const span = hoursOn(d);
     const list = [];
     if (span) for (let m = mins(span[0]); m < mins(span[1]); m += 15) {
       if (d.toDateString() !== now.toDateString() || m > time) list.push(pretty(`${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`));
