@@ -11,6 +11,6 @@ Do this once, on a computer, signed in to the **salon's** Gmail.
    - Execute as: **Me**
    - Who has access: **Anyone**
 6. Click **Deploy** and copy the **Web app URL**. It ends in `/exec`.
-7. Put that link in `bookingLink` in `config.js`. The form and the "Email us" button then appear on the website.
+7. Put that link in `bookingLink` in `config.js`. "Pick your time" on the website then sends requests to the inbox.
 
 If you change `Code.gs` later, use **Deploy > Manage deployments > Edit > New version** so the link stays the same.

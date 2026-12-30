@@ -9,12 +9,13 @@ const SALON = {
   landmark: "In Creek Stone Center",
 
   // Online booking requests. Follow booking/README.md, then paste the link that
-  // ends in /exec here. The form and the "Email us" button appear once it is set.
+  // ends in /exec here. Until then, the request opens in the customer's own email
+  // app, addressed to the email below (or asks them to call if that is empty too).
   bookingLink: "",
 
-  // Optional: shows this address publicly under "Find us".
-  // Put the salon's real email here and it shows up under "Find us".
-  email: "",
+  // Everyone can see this address on the website.
+  // FOR TESTING: change it to the salon's own email before sharing the site.
+  email: "sekkerjason123@gmail.com",
 
   // Leave as "" to hide a link
   instagram: "",

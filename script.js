@@ -1,5 +1,4 @@
 {
-  $$("[data-message]").forEach((el) => (el.hidden = !SALON.bookingLink));
 
   // Price list: everything shows at first, and the buttons narrow it down
   const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
@@ -162,34 +161,83 @@
     for (const { name } of items) set.append(new Option(name, `${group}: ${name}`));
     $("#service").append(set);
   }
-  const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const weekday = (d) => d.toLocaleDateString("en-US", { weekday: "long" });
-  const picked = () => new Date($("#day").value + "T12:00:00");
-  $("#day").min = isoDay(now);
-  $("#day").addEventListener("input", () => {
-    if (!$("#day").value) return;
-    const name = weekday(picked());
-    const span = SALON.hours?.[name];
-    const before = $("#time").value;
-    $("#day").setCustomValidity(span ? "" : `We're closed on ${name}. Please pick another day.`);
-    $("#time").replaceChildren(new Option("Choose a time", ""));
-    if (!span) return $("#day").reportValidity();
-    const earliest = $("#day").value === isoDay(now) ? time : 0;
-    for (let m = mins(span[0]); m < mins(span[1]); m += 30) {
-      if (m > earliest) $("#time").append(new Option(pretty(`${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`)));
+  // No bookingLink yet: the request goes through the customer's email app, or a phone call
+  const online = !!(SALON.bookingLink || SALON.email);
+  for (const el of $$("[data-online]")) el.hidden = !online;
+  for (const el of $$("[data-offline]")) el.hidden = online;
+  for (const el of $$("#form label[data-online] :is(input, textarea)")) el.disabled = !online;
+  $("#email-soon").hidden = !!SALON.email;
+  if (!SALON.bookingLink) $("label[for=email]").hidden = $("#email").disabled = true; // they write from their own address
+
+  // A round choice: a radio button that looks like a chip
+  const chip = (name, value, text, label) => {
+    const wrap = make("label", "");
+    const input = document.createElement("input");
+    Object.assign(input, { type: "radio", name, value, required: true });
+    if (label) input.setAttribute("aria-label", label);
+    wrap.className = "chip";
+    wrap.append(input, make("span", text));
+    return wrap;
+  };
+  const longDay = (d) => d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+  const dayAt = (n) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + n, 12);
+  const slots = (d) => {
+    const span = SALON.hours?.[d.toLocaleDateString("en-US", { weekday: "long" })];
+    const list = [];
+    if (span) for (let m = mins(span[0]); m < mins(span[1]); m += 30) {
+      if (d.toDateString() !== now.toDateString() || m > time) list.push(pretty(`${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`));
     }
-    $("#time").value = [...$("#time").options].some((o) => o.value === before) ? before : "";
-  });
+    return list;
+  };
+
+  // Five weeks, starting with this one. Past and closed days can't be picked.
+  for (const d of ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]) $("#days").append(make("b", d));
+  const first = -now.getDay();
+  const month = (d) => d.toLocaleDateString("en-US", { month: "long" });
+  $("#months").textContent = [...new Set([month(now), month(dayAt(first + 34))])].join(" and ");
+  for (let n = first; n < first + 35; n++) {
+    const d = dayAt(n);
+    const cell = chip("day", longDay(d), d.getDate(), longDay(d));
+    if (n === 0) cell.classList.add("now");
+    if (d.getDate() === 1) cell.lastChild.prepend(make("small", d.toLocaleDateString("en-US", { month: "short" })));
+    const input = cell.firstChild;
+    input.disabled = n < 0 || !slots(d).length;
+    input.addEventListener("change", () => {
+      const before = $("[name=time]:checked")?.value;
+      $("#times").replaceChildren(...slots(d).map((t) => chip("time", t, t)));
+      for (const t of $$("[name=time]")) t.checked = t.value === before;
+      $("#times").scrollLeft = 0;
+      $("#time-hint").hidden = true;
+    });
+    $("#days").append(cell);
+  }
+  const label = () => {
+    const day = $("[name=day]:checked")?.value, at = $("[name=time]:checked")?.value;
+    const when = day && at ? `${day} at ${at.replace(" ", "\u00a0")}` : "";
+    $("#call-time").textContent = when ? `Call to book ${when}` : "Call to book";
+    $("#send").textContent = when ? `Request ${when}` : "Send request";
+  };
+  $("#form").addEventListener("change", label);
   $("#form").addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (!online) return;
+    if (!SALON.bookingLink) {
+      const f = new FormData(e.target);
+      const body = ["Name: " + f.get("name"), "Phone: " + f.get("phone"), "Day: " + f.get("day"), "Time: " + f.get("time"), "Service: " + (f.get("service") || "Not sure yet"), "Message: " + (f.get("message") || "None")].join("\r\n");
+      location.href = `mailto:${SALON.email}?subject=${encodeURIComponent(`Appointment request: ${f.get("name")}, ${f.get("day")}, ${f.get("time")}`)}&body=${encodeURIComponent(body)}`;
+      $("#result").textContent = `Almost done! Press send in the email that just opened. Nothing opened? Call us at ${SALON.phone}.`;
+      return;
+    }
     const data = new URLSearchParams(new FormData(e.target));
-    data.set("day", picked().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }));
     $("#send").disabled = true;
     $("#result").textContent = "Sending...";
     try {
       const answer = await (await fetch(SALON.bookingLink, { method: "POST", body: data })).json();
       if (!answer.ok) throw new Error("not sent");
       e.target.reset();
+      $("#times").replaceChildren();
+      $("#time-hint").hidden = false;
+      label();
       $("#result").textContent = "Got it! We'll contact you to confirm. You're not booked until you hear from us.";
     } catch {
       $("#result").textContent = `We couldn't confirm that your request was sent. Please call us at ${SALON.phone}.`;

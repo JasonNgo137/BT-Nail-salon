@@ -2,8 +2,6 @@
 // Runs for free in Google Apps Script. Setup steps are in booking/README.md.
 // No password or email address is stored here: it sends to whoever owns the script.
 
-var MAX_PER_HOUR = 30; // stops a prankster from flooding the inbox
-
 function doPost(e) {
   try {
     var p = (e && e.parameter) || {};
@@ -18,7 +16,6 @@ function doPost(e) {
     var message = String(p.message || '').trim().slice(0, 1000);
     if (!name || !phone || !day || !time) return reply(false);
     if (email && !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) return reply(false);
-    if (tooMany()) return reply(false);
 
     var mail = {
       to: Session.getEffectiveUser().getEmail(),
@@ -50,20 +47,6 @@ function doPost(e) {
 
 function clean(value, max) {
   return String(value || '').replace(/\s+/g, ' ').trim().slice(0, max);
-}
-
-function tooMany() {
-  var lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  try {
-    var cache = CacheService.getScriptCache();
-    var key = 'hour-' + Math.floor(Date.now() / 3600000);
-    var count = Number(cache.get(key) || 0) + 1;
-    cache.put(key, String(count), 3700);
-    return count > MAX_PER_HOUR;
-  } finally {
-    lock.releaseLock();
-  }
 }
 
 function reply(ok) {
