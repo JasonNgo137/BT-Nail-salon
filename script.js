@@ -1,15 +1,27 @@
 {
   $$("[data-message]").forEach((el) => (el.hidden = !SALON.bookingLink));
 
-  // Price list
+  // Price list: everything shows at first, and the buttons narrow it down
   const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
-  for (const { group, items, kids } of SALON.prices) {
-    const box = document.createElement("div");
+  const ALL = "All services";
+  const emojis = { [ALL]: "🌸", "Hands and feet": "💅🦶", "Gel and dip": "✨", "Full sets": "💎", Extras: "🎨", Waxing: "🍯", Manicures: "💅", Pedicures: "🦶" };
+  const emoji = (name) => {
+    const e = make("span", emojis[name] || "");
+    e.className = "emoji";
+    e.setAttribute("aria-hidden", "true");
+    return e;
+  };
+  const show = (choice) => {
+    for (const b of $$(".tab")) b.setAttribute("aria-pressed", b.dataset.choice === choice);
+    for (const g of $$("#menu [data-tab]")) g.hidden = choice !== ALL && g.dataset.tab !== choice;
+    $("#menu .menu").classList.toggle("one", $$("#menu [data-tab]:not([hidden])").length === 1);
+  };
+  for (const { tab, group, items, kids } of SALON.prices) {
     const list = document.createElement("dl");
     for (const { name, price, about } of items) {
       const row = document.createElement("div");
-      const dd = make("dd", price || "Call for price");
-      if (!price) dd.className = "tba";
+      const dd = make("dd", price ? price.replace("+", "") : "Call for price");
+      if (price.endsWith("+")) dd.append(make("small", " and up"));
       const dt = make("dt", name);
       if (about) dt.append(make("small", about));
       row.append(dt, dd);
@@ -19,9 +31,24 @@
       $("#kids-menu").append(list);
       continue;
     }
-    box.append(make("h3", group), list);
-    $("#menu").append(box);
+    const box = document.createElement("div");
+    box.dataset.tab = tab;
+    const title = make("h3", group);
+    if (emojis[group] && group !== tab) title.append(" ", emoji(group));
+    box.append(title, list);
+    $("#menu .menu").append(box);
   }
+  const choices = [ALL, ...new Set(SALON.prices.filter((g) => !g.kids).map((g) => g.tab))];
+  choices.forEach((choice) => {
+    const button = make("button", choice);
+    button.prepend(emoji(choice));
+    button.dataset.choice = choice;
+    button.type = "button";
+    button.className = "tab";
+    button.addEventListener("click", () => show(choice));
+    $("#tabs").append(button);
+  });
+  show(ALL);
 
   // Hours, and whether the salon is open right now
   // The clock at the salon, wherever the visitor is

@@ -5,35 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>B T Nail &amp; Tan</title>
 <meta name="description" content="B T Nail &amp; Tan, nail salon at 3290 Thompson Bridge Rd, Gainesville, GA. Call (770) 287-7777.">
-<meta name="theme-color" content="#dfc5b5">
+<meta name="theme-color" content="#e8d0c4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='2' width='10' height='14' rx='3' fill='%233a2a1e'/%3E%3Crect x='5' y='14' width='22' height='16' rx='6' fill='%23b8242d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 
-<!-- Ribbons of polish behind the glass -->
-<svg class="backdrop" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs>
-    <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop class="a1"/><stop offset="1" class="a2"/></linearGradient>
-    <linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop class="b1"/><stop offset="1" class="b2"/></linearGradient>
-    <linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop class="c1"/><stop offset="1" class="c2"/></linearGradient>
-  </defs>
-  <path fill="url(#r3)" d="M-50 210C260 40 470 330 800 200S1270-60 1500 90V480C1250 330 1090 560 780 520S240 400-50 590Z"/>
-  <path fill="url(#r1)" d="M-50 520C220 380 420 640 720 590S1180 330 1500 470V760C1230 640 1030 860 720 830S230 690-50 830Z"/>
-  <path class="shine" d="M-50 545C220 405 420 665 720 615S1180 355 1500 495"/>
-  <path fill="url(#r2)" d="M-50 790C210 690 440 880 740 840S1220 690 1500 760V950H-50Z"/>
-  <path class="shine" d="M-50 812C210 712 440 902 740 862S1220 712 1500 782"/>
-</svg>
+<div class="backdrop" aria-hidden="true"></div>
 
 <header class="glass nav">
   <a class="brand" href="#top" aria-label="B T Nail &amp; Tan"><span class="oval" aria-hidden="true">BT</span><span class="sign" aria-hidden="true">Nail &amp; Tan</span></a>
   <nav aria-label="Main">
     <a href="#salon">Salon</a>
     <a href="#nails">Nails</a>
-    <a href="#prices">Prices</a>
-    <a href="#reviews">Reviews</a>
+    <a href="#prices">Services</a>
     <a href="#visit">Visit</a>
     <a href="#message" data-message>Message</a>
   </nav>
@@ -42,17 +29,16 @@
 
 <main id="top">
   <section class="hero">
-    <div class="glass intro">
+    <div class="intro">
       <p class="status" id="status"></p>
-      <h1 aria-label="B T Nail &amp; Tan"><span class="oval" aria-hidden="true">BT</span><span class="sign" aria-hidden="true">Nail &amp; Tan</span></h1>
-      <p class="lead">Treat yourself to fresh nails in Gainesville. Come solo, or bring your mom, your daughter or your best friend.</p>
+      <h1>Fresh nails in Gainesville</h1>
+      <p class="lead">Mothers and daughters welcome! Come get pampered together. Call to book, or stop by Monday to Saturday, 9 to 7.</p>
       <div class="actions">
-        <a class="btn main" data-link="tel">Call <span data-text="phone"></span></a>
+        <a class="glass callpill" data-link="tel"><span class="well"><span class="dome"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 2.6c.8-.3 1.700.1 2 .9l1.300 3.200c.3.700.1 1.500-.5 2L7.800 10.100a13 13 0 0 0 6.100 6.100l1.400-1.600c.5-.6 1.300-.8 2-.5l3.200 1.300c.8.3 1.200 1.200.9 2l-.8 2.500c-.3.900-1.100 1.500-2 1.500C10 21.400 2.600 14 2.600 5.400c0-.9.600-1.700 1.500-2Z"/></svg></span></span>Call the salon</a>
+        <a class="glass callpill" data-link="map"><span class="well"><span class="dome pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7.500 7.500 0 0 0-7.500 7.500C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2Zm0 10.300a2.800 2.800 0 1 1 0-5.600 2.800 2.800 0 0 1 0 5.600Z"/></svg></span></span>Directions</a>
         <a class="btn" href="#message" data-message>Email us</a>
-        <a class="btn" data-link="map">Directions</a>
       </div>
     </div>
-
     <svg class="bottles" viewBox="0 0 560 560" role="img" aria-label="Three bottles of nail polish">
       <defs>
         <linearGradient id="cap"><stop stop-color="#7d5f45"/><stop offset=".25" stop-color="#b3906c"/><stop offset=".45" stop-color="#4d382a"/><stop offset="1" stop-color="#33241a"/></linearGradient>
@@ -90,25 +76,24 @@
         <use href="#flower" x="398" y="506" width="58" height="58" style="--f:#fbeae2"/>
       </g>
     </svg>
+    <a class="bignumber" data-link="tel" aria-label="Call 770-287-7777"><span>770-287-</span><span>7777</span></a>
   </section>
 
   <section id="salon" class="photos">
-    <h2 class="glass">Inside the salon</h2>
+    <h2>Inside the salon</h2>
     <div class="gallery featured" id="interior-photos"></div>
   </section>
 
   <section id="nails" class="photos">
-    <h2 class="glass">Example nails</h2>
+    <h2>Example nails</h2>
     <div class="gallery" id="nail-photos"></div>
   </section>
 
   <section id="prices">
-    <div class="glass card">
-      <h2>Prices</h2>
-      <p class="note" data-text="pricesNote"></p>
-      <div class="menu" id="menu"></div>
-      <a class="btn main" data-link="tel">Call to book</a>
-    </div>
+    <h2>Services and prices</h2>
+    <p class="sub">Here is everything we do. Tap a button to see just one kind. "And up" means that is the lowest price. It can cost more depending on what you want done.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Show services"></div>
+    <div class="glass card sheet" id="menu"><div class="menu"></div></div>
   </section>
 
   <section id="kids">
@@ -129,17 +114,16 @@
         <path d="m66 38 5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1Z" fill="#f3c65f"/>
       </svg>
       <div>
-        <h2>Little hands welcome</h2>
-        <p>Manicures and pedicures for kids under 10. Bring them along and get your nails done together.</p>
+        <h2>Mothers and daughters welcome</h2>
+        <p>Make it a girls' day! Bring your little one along and get your nails done together. These prices are for kids under 10.</p>
         <div id="kids-menu"></div>
-        <p class="note" data-text="pricesNote"></p>
         <a class="btn main" data-link="tel">Call to book</a>
       </div>
     </div>
   </section>
 
   <section id="reviews" class="photos">
-    <h2 class="glass">What customers say</h2>
+    <h2>What customers say</h2>
     <div class="reviews" id="review-list"></div>
   </section>
 
@@ -190,12 +174,14 @@
 </main>
 
 <footer>
-  <span>© <span id="year"></span> B T Nail &amp; Tan</span>
-  <span data-text="address"></span>
+  <div class="foot">
+    <p class="footmark" aria-label="B T Nail &amp; Tan"><span class="oval" aria-hidden="true">BT</span><span aria-hidden="true">Nail &amp; Tan</span></p>
+    <p>Come see us soon. <a data-link="tel"><span data-text="phone"></span></a><small>© <span id="year"></span> B T Nail &amp; Tan, <span data-text="address"></span></small></p>
+  </div>
 </footer>
 
-<script src="config.js?v=13"></script>
-<script src="shared.js?v=13"></script>
-<script src="script.js?v=13"></script>
+<script src="config.js?v=14"></script>
+<script src="shared.js?v=14"></script>
+<script src="script.js?v=14"></script>
 </body>
 </html>

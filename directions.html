@@ -5,27 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Directions to B T Nail &amp; Tan</title>
 <meta name="description" content="B T Nail &amp; Tan, nail salon at 3290 Thompson Bridge Rd, Gainesville, GA. Call (770) 287-7777.">
-<meta name="theme-color" content="#dfc5b5">
+<meta name="theme-color" content="#e8d0c4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='2' width='10' height='14' rx='3' fill='%233a2a1e'/%3E%3Crect x='5' y='14' width='22' height='16' rx='6' fill='%23b8242d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 
-<!-- Ribbons of polish behind the glass -->
-<svg class="backdrop" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs>
-    <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop class="a1"/><stop offset="1" class="a2"/></linearGradient>
-    <linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop class="b1"/><stop offset="1" class="b2"/></linearGradient>
-    <linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop class="c1"/><stop offset="1" class="c2"/></linearGradient>
-  </defs>
-  <path fill="url(#r3)" d="M-50 210C260 40 470 330 800 200S1270-60 1500 90V480C1250 330 1090 560 780 520S240 400-50 590Z"/>
-  <path fill="url(#r1)" d="M-50 520C220 380 420 640 720 590S1180 330 1500 470V760C1230 640 1030 860 720 830S230 690-50 830Z"/>
-  <path class="shine" d="M-50 545C220 405 420 665 720 615S1180 355 1500 495"/>
-  <path fill="url(#r2)" d="M-50 790C210 690 440 880 740 840S1220 690 1500 760V950H-50Z"/>
-  <path class="shine" d="M-50 812C210 712 440 902 740 862S1220 712 1500 782"/>
-</svg>
+<div class="backdrop" aria-hidden="true"></div>
 
 <header class="glass nav">
   <a class="brand" href="index.html" aria-label="B T Nail &amp; Tan"><span class="oval" aria-hidden="true">BT</span><span class="sign" aria-hidden="true">Nail &amp; Tan</span></a>
@@ -48,12 +36,14 @@
 </main>
 
 <footer>
-  <span>© <span id="year"></span> B T Nail &amp; Tan</span>
-  <span data-text="address"></span>
+  <div class="foot">
+    <p class="footmark" aria-label="B T Nail &amp; Tan"><span class="oval" aria-hidden="true">BT</span><span aria-hidden="true">Nail &amp; Tan</span></p>
+    <p>Come see us soon. <a data-link="tel"><span data-text="phone"></span></a><small>© <span id="year"></span> B T Nail &amp; Tan, <span data-text="address"></span></small></p>
+  </div>
 </footer>
 
-<script src="config.js?v=13"></script>
-<script src="shared.js?v=13"></script>
+<script src="config.js?v=14"></script>
+<script src="shared.js?v=14"></script>
 <script>
 $("#map").src = "https://www.google.com/maps?output=embed&z=16&q=" + place;
 </script>
