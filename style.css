@@ -234,8 +234,6 @@ legend span{font-weight:400;color:var(--soft)}
 .chip:has(:disabled){cursor:default}
 .chip input:disabled+span{background:none;border-color:transparent;box-shadow:none;color:var(--soft);opacity:.5;font-weight:400}
 .now span{border-color:var(--accent)}
-.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
-.times:empty{display:none}
 #send,#call-time{white-space:normal;text-align:center;padding-block:12px}
 /* Phones and tablets: one row of pills to swipe, running off the edge so it's clear there is more */
 @media(max-width:900px){
@@ -249,11 +247,22 @@ legend span{font-weight:400;color:var(--soft)}
   .hero .callpill{gap:8px;padding:6px 10px 6px 6px;font-size:16px}
   .hero .well{width:48px;height:48px}.hero .dome{width:38px;height:38px}.hero .dome svg{width:18px;height:18px}
   .calendar{gap:4px}.calendar .chip span{border-radius:13px}
-  /* Swipe sideways through the times, two rows at once */
-  .times{grid-template:repeat(2,auto)/none;grid-auto-flow:column;grid-auto-columns:88px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-24px;padding:3px 24px 10px;scroll-padding-inline:24px;scrollbar-width:none}
-  .times .chip{scroll-snap-align:start}
   #send,#call-time{width:100%}
 }
 @media(max-width:380px){.hero .callpill{gap:6px;padding-right:6px;font-size:15px}.hero .well{width:42px;height:42px}.hero .dome{width:33px;height:33px}}
 @media(max-width:350px){.hero .callpill{gap:5px;font-size:13px}.hero .well{width:36px;height:36px}.hero .dome{width:28px;height:28px}}
 @media(max-width:560px){.tabs{gap:7px}.tab{gap:6px;padding:0 13px 0 10px;font-size:15px}.tab .emoji{font-size:18px}}
+.flip{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.flip strong{font-size:19px}
+.flip .btn{width:48px;min-height:48px;padding:0}
+.flip svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.flip .btn:disabled{opacity:.3}
+.calendar[hidden]{display:none}
+.wheels{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:300px;margin-inline:auto;border:1px solid var(--edge);border-radius:24px;background:var(--field);box-shadow:inset 0 1px 3px var(--line)}
+.wheels[hidden]{display:none}
+.wheels::before{content:"";position:absolute;inset:44px 8px auto;height:44px;border-radius:14px;background:linear-gradient(160deg,#c23a42,#a81f28 45%,#7a1720);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.45)}
+.wheel{position:relative;height:132px;padding-block:44px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;border-radius:24px;cursor:ns-resize;-webkit-user-select:none;user-select:none}
+.wheel::-webkit-scrollbar{display:none}
+.wheel span{display:grid;place-items:center;height:44px;scroll-snap-align:center;font-size:20px;font-weight:500;color:var(--soft)}
+#hour span{justify-content:end;padding-right:14px}#minute span{justify-content:start;padding-left:2px}
+.wheel .on{color:#fff;font-weight:700;font-size:22px}

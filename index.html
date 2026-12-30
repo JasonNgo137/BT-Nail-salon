@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='2' width='10' height='14' rx='3' fill='%233a2a1e'/%3E%3Crect x='5' y='14' width='22' height='16' rx='6' fill='%23b8242d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 
@@ -158,13 +158,22 @@
       </div>
       <div class="fields">
         <fieldset class="wide">
-          <legend>Day <span id="months"></span></legend>
-          <div class="calendar" id="days"></div>
+          <legend>Day</legend>
+          <div class="flip">
+            <button class="btn" type="button" id="prev" aria-label="Earlier month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <strong id="month" aria-live="polite"></strong>
+            <button class="btn" type="button" id="next" aria-label="Later month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+          <div id="days"></div>
         </fieldset>
         <fieldset class="wide">
           <legend>Time</legend>
-          <p class="hint" id="time-hint">Pick a day first and the times show up here.</p>
-          <div class="times" id="times"></div>
+          <p class="hint" id="time-hint">Pick a day first, then roll to your time.</p>
+          <div class="wheels" id="wheels" hidden>
+            <div class="wheel" id="hour" role="spinbutton" tabindex="0" aria-label="Hour"></div>
+            <div class="wheel" id="minute" role="spinbutton" tabindex="0" aria-label="Minutes"></div>
+          </div>
+          <input type="hidden" id="time" name="time">
         </fieldset>
         <label class="wide" for="name" data-online>Name<input id="name" name="name" autocomplete="name" maxlength="80" required></label>
         <p class="wide hint" id="reach" data-online>How can we reach you? Phone or email, just one is fine. Under 18? Please use a parent's.</p>
@@ -189,8 +198,8 @@
   </div>
 </footer>
 
-<script src="config.js?v=18"></script>
-<script src="shared.js?v=18"></script>
-<script src="script.js?v=18"></script>
+<script src="config.js?v=19"></script>
+<script src="shared.js?v=19"></script>
+<script src="script.js?v=19"></script>
 </body>
 </html>

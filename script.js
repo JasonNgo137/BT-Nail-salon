@@ -177,39 +177,122 @@
     return wrap;
   };
   const longDay = (d) => d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
-  const dayAt = (n) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + n, 12);
   const slots = (d) => {
     const span = SALON.hours?.[d.toLocaleDateString("en-US", { weekday: "long" })];
     const list = [];
-    if (span) for (let m = mins(span[0]); m < mins(span[1]); m += 30) {
+    if (span) for (let m = mins(span[0]); m < mins(span[1]); m += 15) {
       if (d.toDateString() !== now.toDateString() || m > time) list.push(pretty(`${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`));
     }
     return list;
   };
 
-  // Five weeks, starting with this one. Past and closed days can't be picked.
-  for (const d of ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]) $("#days").append(make("b", d));
-  const first = -now.getDay();
-  const month = (d) => d.toLocaleDateString("en-US", { month: "long" });
-  $("#months").textContent = [...new Set([month(now), month(dayAt(first + 34))])].join(" and ");
-  for (let n = first; n < first + 35; n++) {
-    const d = dayAt(n);
-    const cell = chip("day", longDay(d), d.getDate(), longDay(d));
-    if (n === 0) cell.classList.add("now");
-    if (d.getDate() === 1) cell.lastChild.prepend(make("small", d.toLocaleDateString("en-US", { month: "short" })));
-    const input = cell.firstChild;
-    input.disabled = n < 0 || !slots(d).length;
-    input.addEventListener("change", () => {
-      const before = $("[name=time]:checked")?.value;
-      $("#times").replaceChildren(...slots(d).map((t) => chip("time", t, t)));
-      for (const t of $$("[name=time]")) t.checked = t.value === before;
-      $("#times").scrollLeft = 0;
-      $("#time-hint").hidden = true;
+  // Wheel picker: roll the hour and the minutes up and down, like a phone alarm
+  const ROW = 44; // matches the row height in style.css
+  const wheel = (el, show, onPick) => {
+    let items = [], at = 0;
+    const pick = (n) => {
+      at = n;
+      [...el.children].forEach((row, k) => row.classList.toggle("on", k === n));
+      el.setAttribute("aria-valuenow", n);
+      el.setAttribute("aria-valuetext", items[n]);
+    };
+    const roll = (n) => el.scrollTo({ top: Math.max(0, Math.min(items.length - 1, n)) * ROW, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    el.addEventListener("scroll", () => {
+      const n = Math.max(0, Math.min(items.length - 1, Math.round(el.scrollTop / ROW)));
+      if (n === at) return;
+      pick(n);
+      onPick();
     });
-    $("#days").append(cell);
+    el.addEventListener("click", (e) => {
+      const n = [...el.children].indexOf(e.target);
+      if (n >= 0) roll(n);
+    });
+    el.addEventListener("keydown", (e) => {
+      const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      roll(Math.round(el.scrollTop / ROW) + step);
+    });
+    return {
+      value: () => items[at],
+      fill: (list, keep) => {
+        if (list.join() === items.join() && !keep) return;
+        items = list;
+        el.replaceChildren(...list.map((t) => make("span", show(t))));
+        el.setAttribute("aria-valuemin", 0);
+        el.setAttribute("aria-valuemax", list.length - 1);
+        pick(Math.max(0, list.indexOf(keep)));
+        el.scrollTop = at * ROW;
+      },
+    };
+  };
+  let openTimes = []; // [hour, minutes] pairs for the picked day, like ["3 pm", "15"]
+  const minutesFor = (h) => openTimes.filter(([hour]) => hour === h).map(([, m]) => m);
+  const setTime = () => {
+    const [n, half] = hour.value().split(" ");
+    $("#time").value = `${n}${minute.value() === "00" ? "" : ":" + minute.value()} ${half}`;
+    label();
+  };
+  const hour = wheel($("#hour"), (h) => h.split(" ")[0], () => {
+    minute.fill(minutesFor(hour.value()), minute.value());
+    setTime();
+  });
+  const minute = wheel($("#minute"), (m) => `:${m} ${hour.value().split(" ")[1]}`, setTime);
+  const fillTimes = (date) => {
+    $("#wheels").hidden = !date;
+    $("#time-hint").hidden = !!date;
+    if (!date) return ($("#time").value = "");
+    const before = $("#time").value && [hour.value(), minute.value()];
+    openTimes = slots(date).map((t) => {
+      const [, n, m, half] = t.match(/^(\d+)(?::(\d+))? (\w+)$/);
+      return [`${n} ${half}`, m || "00"];
+    });
+    const hours = [...new Set(openTimes.map(([h]) => h))];
+    const start = before && hours.includes(before[0]) ? before[0] : hours[0];
+    hour.fill(hours, start);
+    minute.fill(minutesFor(start), before ? before[1] : "00");
+    setTime();
+  };
+
+  // This month and the next six, one at a time. Past and closed days can't be picked.
+  const MONTHS_AHEAD = 6;
+  const months = [];
+  for (let m = 0; m <= MONTHS_AHEAD; m++) {
+    const first = new Date(now.getFullYear(), now.getMonth() + m, 1, 12);
+    const grid = make("div", "");
+    grid.className = "calendar";
+    grid.dataset.month = first.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+    for (const d of ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]) grid.append(make("b", d));
+    for (let d = new Date(first); d.getMonth() === first.getMonth(); d.setDate(d.getDate() + 1)) {
+      const date = new Date(d);
+      const cell = chip("day", longDay(date), date.getDate(), longDay(date));
+      if (date.getDate() === 1) cell.style.gridColumnStart = date.getDay() + 1;
+      if (m === 0 && date.getDate() === now.getDate()) cell.classList.add("now");
+      const input = cell.firstChild;
+      input.disabled = (m === 0 && date.getDate() < now.getDate()) || !slots(date).length;
+      input.addEventListener("change", () => fillTimes(date));
+      grid.append(cell);
+    }
+    months.push(grid);
+    $("#days").append(grid);
   }
+  let showing = 0;
+  const flipTo = (m) => {
+    showing = m;
+    months.forEach((grid, n) => (grid.hidden = n !== m));
+    $("#month").textContent = months[m].dataset.month;
+    $("#prev").disabled = m === 0;
+    $("#next").disabled = m === months.length - 1;
+  };
+  $("#prev").addEventListener("click", () => flipTo(showing - 1));
+  $("#next").addEventListener("click", () => flipTo(showing + 1));
+  // On the last days of a month there may be nothing left to pick, so open on the next one
+  const firstOpen = Math.max(0, months.findIndex((grid) => grid.querySelector("input:enabled")));
+  flipTo(firstOpen);
+  // Sending without a day: show the month the "pick a day" message will point at
+  $("#send").addEventListener("click", () => { if (!$("[name=day]:checked")) flipTo(firstOpen); });
   const label = () => {
-    const day = $("[name=day]:checked")?.value, at = $("[name=time]:checked")?.value;
+    const day = $("[name=day]:checked")?.value, at = $("#time").value;
     const when = day && at ? `${day} at ${at.replace(" ", "\u00a0")}` : "";
     $("#call-time").textContent = when ? `Call to book ${when}` : "Call to book";
     $("#send").textContent = when ? `Request ${when}` : "Send request";
@@ -237,8 +320,7 @@
       const answer = await (await fetch(SALON.bookingLink, { method: "POST", body: data })).json();
       if (!answer.ok) throw new Error("not sent");
       e.target.reset();
-      $("#times").replaceChildren();
-      $("#time-hint").hidden = false;
+      fillTimes();
       label();
       reachable();
       $("#result").textContent = "Got it! We'll contact you to confirm. You're not booked until you hear from us.";
